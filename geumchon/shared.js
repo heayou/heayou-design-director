@@ -139,6 +139,7 @@
     var bar = document.createElement('div');
     bar.className = 'floatbar';
     bar.setAttribute('role', 'complementary');
+    bar.setAttribute('aria-hidden', 'true');
     bar.innerHTML =
       '<span class="fb-live"><i></i><b class="fb-state">영업 중</b><em class="fb-time">20:00 종료</em></span>' +
       '<a class="fb-kakao" href="#" data-kakao role="button">카톡 상담</a>' +
@@ -149,7 +150,10 @@
 
   function syncFloatBar() {
     var show = (window.pageYOffset || document.documentElement.scrollTop || 0) > 220;
-    if (floatBar) { floatBar.classList.toggle('show', show); }
+    if (floatBar) {
+      floatBar.classList.toggle('show', show);
+      floatBar.setAttribute('aria-hidden', show ? 'false' : 'true');
+    }
     ticking = false;
   }
 
