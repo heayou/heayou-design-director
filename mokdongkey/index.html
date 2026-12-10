@@ -1,0 +1,810 @@
+<!doctype html>
+<html lang="ko" data-mode="dream">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>공드림 6층, 목동키 9층 | 구래동 영어 수학 학원</title>
+<meta name="description" content="구래동 김포센트럴프라자 6층 공드림은 목동키가 만든 평일 영어 수학반입니다. 예비초5,6과 예비중1을 위한 월수금, 화목 수업. 9층 목동키에서 중등 내신과 고등 입시로 이어집니다.">
+<meta name="theme-color" content="#E9F7CA" id="themeColor">
+<meta property="og:title" content="6층 공드림, 9층 목동키 | 같은 건물, 같은 기준">
+<meta property="og:description" content="구래동 신한은행 건물 6층 공드림은 목동키가 만든 평일 영어 수학반. 토요일 수업 없이 월수금, 화목으로 운영합니다. 9층에서 중등 내신과 고등 입시로 이어집니다.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<link rel="preload" href="assets/pretendard.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F1E3D'/%3E%3Ccircle cx='24' cy='22' r='8' fill='none' stroke='%23B4E33D' stroke-width='5'/%3E%3Cpath d='M28 27 L44 43 M38 37 L44 31 M43 42 L49 36' stroke='%23B4E33D' stroke-width='5' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 바로 가기</a>
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="8" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M11 11l8 8M16 16l2-2M19 19l2-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V6M6 12l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 6a3 3 0 013-3h10a3 3 0 013 3v7a3 3 0 01-3 3H9l-5 4V6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-blog" viewBox="0 0 24 24"><path d="M5 4h14a1 1 0 011 1v14a1 1 0 01-1 1H5a1 1 0 01-1-1V5a1 1 0 011-1z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 9h8M8 13h8M8 17h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-insta" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="7" r="1.3" fill="currentColor"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11a7 7 0 10-14 0c0 4.9 7 11 7 11z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6L8 10H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M16.5 9a4 4 0 010 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6L8 10H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M16 10l5 5M21 10l-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.6l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L12 17l-5.3 2.8 1.1-5.9L3.5 9.8l5.9-.8L12 3.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+</svg>
+
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<div class="doors" id="doors" aria-hidden="true">
+  <div class="door left"></div>
+  <div class="door right"></div>
+  <div class="door-label"><b id="doorFloor">6</b><span id="doorName">공드림</span></div>
+</div>
+
+<header class="topbar" id="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#top" aria-label="맨 위로">
+      <span class="brand-badge" aria-hidden="true"><svg><use href="#i-key"/></svg></span>
+      <span class="brand-text">
+        <b>공드림 <i>6F</i></b>
+        <span class="brand-sep">/</span>
+        <b>목동키 <i>9F</i></b>
+      </span>
+    </a>
+
+    <div class="floor-switch" role="group" aria-label="층 선택">
+      <span class="floor-switch-pill" aria-hidden="true"></span>
+      <button type="button" class="fs-btn" data-floor="6" aria-pressed="true">
+        <span class="fs-num">6F</span><span class="fs-name">공드림</span>
+      </button>
+      <button type="button" class="fs-btn" data-floor="9" aria-pressed="false">
+        <span class="fs-num">9F</span><span class="fs-name">목동키</span>
+      </button>
+    </div>
+
+    <div class="top-tools">
+      <button type="button" class="keys" id="keys" aria-label="모은 열쇠 0개, 전체 3개">
+        <svg aria-hidden="true"><use href="#i-key"/></svg>
+        <span class="keys-count"><b>0</b>/3</span>
+      </button>
+      <button type="button" class="icon-btn" id="soundBtn" aria-pressed="true" aria-label="효과음 켜짐, 끄기">
+        <svg class="snd-on" aria-hidden="true"><use href="#i-sound"/></svg>
+        <svg class="snd-off" aria-hidden="true"><use href="#i-mute"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div class="hero-copy" data-copy="dream">
+        <p class="eyebrow"><span class="dot"></span> 구래동 김포센트럴프라자 6층</p>
+        <h1>6층에서 시작한 공부,<br><span class="mark">9층까지</span> 끊기지 않게.</h1>
+        <p class="lead">공드림은 목동키가 만든 평일 영어, 수학반입니다. 아는 문제를 또 틀리는 아이, 토요일 학원이 버거운 아이를 위해 시간표와 수업 방식을 바꿨습니다.</p>
+        <ul class="chips">
+          <li>예비초5, 6</li>
+          <li>예비중1</li>
+          <li>토요일 수업 없음</li>
+          <li>월수금 / 화목</li>
+        </ul>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#dream">
+            <span>6층 공드림 살펴보기</span>
+            <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#diagnose">3단계 진단 시작</a>
+        </div>
+        <p class="tiny">같은 건물 9층에는 중고등 목동키가 있습니다. 오른쪽 엘리베이터 버튼을 눌러 보세요.</p>
+      </div>
+
+      <div class="hero-copy" data-copy="key" hidden>
+        <p class="eyebrow"><span class="dot"></span> 구래동 김포센트럴프라자 9층</p>
+        <h1>중등 내신부터 고등 입시까지,<br><span class="mark">9층에서</span> 이어집니다.</h1>
+        <p class="lead">목동키는 2018년 구래동에서 문을 연 국영수 학원입니다. 소수정예 수업과 1회 청강, 자습 계획까지 세우는 키플랜 자습으로 내신과 입시를 함께 봅니다.</p>
+        <ul class="chips">
+          <li>중등, 고등</li>
+          <li>영어 수학 국어</li>
+          <li>1회 청강</li>
+          <li>키플랜 자습</li>
+        </ul>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#key">
+            <span>9층 목동키 살펴보기</span>
+            <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#diagnose">3단계 진단 시작</a>
+        </div>
+        <p class="tiny">중등 첫 시험이 걱정된다면 6층 공드림에서 시작해 9층으로 올라가는 길도 있습니다.</p>
+      </div>
+
+      <!-- ELEVATOR -->
+      <div class="elev-wrap reveal" data-tilt>
+        <div class="elev" id="elev">
+          <div class="elev-head">
+            <span class="elev-title">층별 안내</span>
+            <span class="elev-now">지금 <b id="nowFloor">6</b>F <i id="nowName">공드림</i></span>
+          </div>
+
+          <div class="building" aria-hidden="true">
+            <div class="floors">
+              <div class="fl" data-fl="9"><span class="fl-num">9F</span><span class="fl-name">목동키</span><span class="fl-tag">중등, 고등</span></div>
+              <div class="fl ghost"><span class="fl-num">8F</span><span class="fl-name">다른 입주사</span></div>
+              <div class="fl ghost"><span class="fl-num">7F</span><span class="fl-name">다른 입주사</span></div>
+              <div class="fl" data-fl="6"><span class="fl-num">6F</span><span class="fl-name">공드림</span><span class="fl-tag">초등, 예비중</span></div>
+              <div class="fl ghost lobby"><span class="fl-num">1F</span><span class="fl-name">신한은행 건물 로비</span></div>
+            </div>
+            <div class="shaft">
+              <span class="shaft-rail"></span>
+              <div class="car" id="car">
+                <span class="car-window"></span>
+                <span class="car-light"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-display">
+              <svg class="disp-arrow" aria-hidden="true"><use href="#i-up"/></svg>
+              <b id="dispFloor">6</b><span>F</span>
+            </div>
+            <div class="panel-btns">
+              <button type="button" class="ebtn" data-goto="9" aria-label="9층 목동키로 이동">
+                <b>9</b><small>목동키</small>
+              </button>
+              <button type="button" class="ebtn is-on" data-goto="6" aria-label="6층 공드림으로 이동">
+                <b>6</b><small>공드림</small>
+              </button>
+              <button type="button" class="keyhole" id="keySpotPanel" aria-label="엘리베이터 버튼 옆 열쇠 구멍을 살펴보기">
+                <span class="kh-dot"></span>
+                <svg class="kh-key" aria-hidden="true"><use href="#i-key"/></svg>
+              </button>
+            </div>
+            <p class="panel-hint">버튼을 눌러 두 개의 층을 오가 보세요</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>공드림 6층</span><span class="mst">✳</span><span>목동키 9층</span><span class="mst">✳</span><span>같은 건물, 같은 기준</span><span class="mst">✳</span>
+        <span>공드림 6층</span><span class="mst">✳</span><span>목동키 9층</span><span class="mst">✳</span><span>같은 건물, 같은 기준</span><span class="mst">✳</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3D SPACE -->
+  <section class="space-sec" id="space">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow"><span class="dot"></span> 건물 한 채, 두 개의 층</p>
+        <h2>손가락으로 <span class="mark">돌려 보는</span> 학원.</h2>
+        <p class="sec-sub">건물을 좌우로 드래그하면 층이 돌아갑니다. 6층과 9층을 눌러 각 층으로 들어가 보세요.</p>
+      </div>
+
+      <div class="stage-wrap reveal">
+        <div class="stage" id="stage">
+          <div class="iso" id="iso">
+            <svg class="bld" viewBox="92 18 428 448" role="img" aria-label="김포센트럴프라자 6층 공드림과 9층 목동키가 있는 건물 그림. 6층과 9층을 눌러 이동할 수 있습니다.">
+              <defs>
+                <linearGradient id="frontG" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="var(--bld-top)"/>
+                  <stop offset="1" stop-color="var(--bld-bottom)"/>
+                </linearGradient>
+                <linearGradient id="sideG" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="var(--bld-side-top)"/>
+                  <stop offset="1" stop-color="var(--bld-side-bottom)"/>
+                </linearGradient>
+              </defs>
+
+              <ellipse class="bld-shadow" cx="338" cy="446" rx="208" ry="24"/>
+
+              <!-- ground decorations -->
+              <g class="bld-trees" aria-hidden="true">
+                <circle cx="96" cy="404" r="20"/><rect x="93" y="418" width="6" height="20" rx="3"/>
+                <circle cx="128" cy="418" r="13"/><rect x="125" y="428" width="5" height="14" rx="2.5"/>
+              </g>
+
+              <!-- right side -->
+              <polygon class="bld-side" points="425,70 497,34 497,394 425,430"/>
+              <g class="bld-win side" aria-hidden="true">
+                <polygon points="440,104 452,98 452,86 440,92"/><polygon points="460,94 472,88 472,76 460,82"/><polygon points="480,84 492,78 492,66 480,72"/>
+                <polygon points="440,144 452,138 452,126 440,132"/><polygon points="460,134 472,128 472,116 460,122"/><polygon points="480,124 492,118 492,106 480,112"/>
+                <polygon points="440,184 452,178 452,166 440,172"/><polygon points="460,174 472,168 472,156 460,162"/><polygon points="480,164 492,158 492,146 480,152"/>
+                <polygon points="440,224 452,218 452,206 440,212"/><polygon points="460,214 472,208 472,196 460,202"/><polygon points="480,204 492,198 492,186 480,192"/>
+                <polygon points="440,264 452,258 452,246 440,252"/><polygon points="460,254 472,248 472,236 460,242"/><polygon points="480,244 492,238 492,226 480,232"/>
+                <polygon points="440,304 452,298 452,286 440,292"/><polygon points="460,294 472,288 472,276 460,282"/><polygon points="480,284 492,278 492,266 480,272"/>
+                <polygon points="440,344 452,338 452,326 440,332"/><polygon points="460,334 472,328 472,316 460,322"/><polygon points="480,324 492,318 492,306 480,312"/>
+                <polygon points="440,384 452,378 452,366 440,372"/><polygon points="460,374 472,368 472,356 460,362"/><polygon points="480,364 492,358 492,346 480,352"/>
+              </g>
+              <g class="bld-lines" aria-hidden="true">
+                <line x1="425" y1="110" x2="497" y2="74"/><line x1="425" y1="150" x2="497" y2="114"/>
+                <line x1="425" y1="190" x2="497" y2="154"/><line x1="425" y1="230" x2="497" y2="194"/>
+                <line x1="425" y1="270" x2="497" y2="234"/><line x1="425" y1="310" x2="497" y2="274"/>
+                <line x1="425" y1="350" x2="497" y2="314"/><line x1="425" y1="390" x2="497" y2="354"/>
+              </g>
+
+              <!-- roof -->
+              <polygon class="bld-roof" points="175,70 425,70 497,34 247,34"/>
+
+              <!-- front -->
+              <rect class="bld-front" x="175" y="70" width="250" height="360" rx="2"/>
+              <g class="bld-lines" aria-hidden="true">
+                <line x1="175" y1="110" x2="425" y2="110"/><line x1="175" y1="150" x2="425" y2="150"/>
+                <line x1="175" y1="190" x2="425" y2="190"/><line x1="175" y1="230" x2="425" y2="230"/>
+                <line x1="175" y1="270" x2="425" y2="270"/><line x1="175" y1="310" x2="425" y2="310"/>
+                <line x1="175" y1="350" x2="425" y2="350"/><line x1="175" y1="390" x2="425" y2="390"/>
+              </g>
+
+              <!-- windows on ordinary floors -->
+              <g class="bld-win front" aria-hidden="true">
+                <rect x="196" y="122" width="26" height="14" rx="2"/><rect x="236" y="122" width="26" height="14" rx="2"/><rect x="276" y="122" width="26" height="14" rx="2"/>
+                <rect x="196" y="162" width="26" height="14" rx="2"/><rect x="236" y="162" width="26" height="14" rx="2"/><rect x="276" y="162" width="26" height="14" rx="2"/>
+                <rect x="196" y="242" width="26" height="14" rx="2"/><rect x="236" y="242" width="26" height="14" rx="2"/><rect x="276" y="242" width="26" height="14" rx="2"/>
+                <rect x="196" y="282" width="26" height="14" rx="2"/><rect x="236" y="282" width="26" height="14" rx="2"/><rect x="276" y="282" width="26" height="14" rx="2"/>
+                <rect x="196" y="322" width="26" height="14" rx="2"/><rect x="236" y="322" width="26" height="14" rx="2"/><rect x="276" y="322" width="26" height="14" rx="2"/>
+                <rect x="196" y="362" width="26" height="14" rx="2"/><rect x="236" y="362" width="26" height="14" rx="2"/><rect x="276" y="362" width="26" height="14" rx="2"/>
+              </g>
+
+              <!-- elevator shaft -->
+              <rect class="bld-shaft" x="348" y="70" width="60" height="360" rx="3"/>
+              <g class="bld-car" id="svgCar">
+                <rect x="353" y="192" width="50" height="30" rx="5"/>
+                <line x1="378" y1="195" x2="378" y2="219"/>
+                <circle cx="396" cy="198" r="2.2"/>
+              </g>
+
+              <!-- 9F -->
+              <g class="flr" data-plate="9" tabindex="0" role="button" aria-label="9층 목동키 선택">
+                <rect class="flr-hit" x="175" y="70" width="173" height="40"/>
+                <rect class="flr9" x="175" y="70" width="173" height="40" rx="3"/>
+                <text class="flr-t9" x="192" y="96">9F 목동키</text>
+                <text class="flr-go" x="336" y="97">›</text>
+              </g>
+
+              <!-- 6F -->
+              <g class="flr" data-plate="6" tabindex="0" role="button" aria-label="6층 공드림 선택">
+                <rect class="flr-hit" x="175" y="190" width="173" height="40"/>
+                <rect class="flr6" x="175" y="190" width="173" height="40" rx="3"/>
+                <text class="flr-t6" x="192" y="216">6F 공드림</text>
+                <text class="flr-go go6" x="336" y="217">›</text>
+              </g>
+
+              <!-- 1F -->
+              <g aria-hidden="true">
+                <rect class="bld-lobby" x="175" y="390" width="250" height="40" rx="3"/>
+                <rect class="bld-door" x="292" y="398" width="46" height="32" rx="3"/>
+                <text class="bld-1f" x="192" y="415">1F 신한은행 건물</text>
+              </g>
+            </svg>
+          </div>
+          <div class="stage-hint" id="stageHint"><span></span> 드래그해서 돌려 보세요</div>
+        </div>
+
+        <div class="stage-info">
+          <div class="stage-card" data-stage-card="6">
+            <span class="floor-chip lime">6F</span>
+            <h3>공드림</h3>
+            <p>초등과 예비중의 영어, 수학. 목동키가 만든 평일반으로, 토요일 수업 없이 월수금 또는 화목에 만납니다.</p>
+            <a class="link-arrow" href="#dream">6층 이야기 보기 <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+          <div class="stage-card" data-stage-card="9" hidden>
+            <span class="floor-chip navy">9F</span>
+            <h3>목동키</h3>
+            <p>중등 내신과 고등 입시. 소수정예 수업, 1회 청강, 자습 계획까지 세우는 키플랜 자습으로 함께 갑니다.</p>
+            <a class="link-arrow" href="#key">아홉 층 이야기 보기 <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+          <div class="stage-ctrl">
+            <button type="button" class="round-btn" id="rotL" aria-label="왼쪽으로 돌리기">‹</button>
+            <button type="button" class="round-btn" id="rotR" aria-label="오른쪽으로 돌리기">›</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6F -->
+  <section class="sec dream-sec" id="dream">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow"><span class="dot"></span> 6층 공드림</p>
+        <h2>등원 부담은 줄이고,<br>공부는 <span class="mark">꾸준히</span>.</h2>
+        <p class="sec-sub">목동키가 만든 라이트 버전. 초등 고학년과 예비중1의 영어, 수학을 평일에만 봅니다.</p>
+      </div>
+
+      <div class="quote-row">
+        <button type="button" class="quote reveal" data-flip>
+          <span class="quote-face front">
+            <span class="q-mark">“</span>
+            <span class="q-text">아는 문제인데<br>또 틀려요.</span>
+            <span class="q-tap">눌러서 공드림의 답 보기</span>
+          </span>
+          <span class="quote-face back">
+            <b>수학은 틀린 이유를 봅니다.</b>
+            <span>조건을 놓쳤는지, 계산에서 실수했는지 풀이를 한 줄씩 따라가며 확인합니다.</span>
+          </span>
+        </button>
+        <button type="button" class="quote reveal" data-flip style="--d:80ms">
+          <span class="quote-face front">
+            <span class="q-mark">“</span>
+            <span class="q-text">토요일까지 학원 가는 건<br>너무 힘들어요.</span>
+            <span class="q-tap">눌러서 공드림의 답 보기</span>
+          </span>
+          <span class="quote-face back">
+            <b>토요일은 비워 두었습니다.</b>
+            <span>월, 수, 금반과 화, 목반으로 운영합니다. 주 2회로 시작해 오래 다닐 수 있게요.</span>
+          </span>
+        </button>
+        <button type="button" class="quote reveal" data-flip style="--d:160ms">
+          <span class="quote-face front">
+            <span class="q-mark">“</span>
+            <span class="q-text">단어는 아는데<br>해석이 막혀요.</span>
+            <span class="q-tap">눌러서 공드림의 답 보기</span>
+          </span>
+          <span class="quote-face back">
+            <b>영어는 끊어 읽기부터.</b>
+            <span>문장이 길어질 때 어디서 막히는지 보고, 문장을 끊어 읽는 연습부터 시작합니다.</span>
+          </span>
+        </button>
+      </div>
+
+      <div class="dream-grid">
+        <article class="feature reveal">
+          <span class="f-num">01</span>
+          <h3>평일반, 주 2회</h3>
+          <p>토요일 수업은 없습니다. 아이가 지치지 않고 꾸준히 다닐 수 있는 시간표를 먼저 짰습니다.</p>
+          <ul class="mini-list">
+            <li><b>월, 수, 금</b></li>
+            <li><b>화, 목</b></li>
+            <li>반별 시간표는 상담 후 안내</li>
+          </ul>
+        </article>
+        <article class="feature reveal" style="--d:80ms">
+          <span class="f-num">02</span>
+          <h3>수학, 풀이를 따라갑니다</h3>
+          <p>정답보다 과정. 아이가 직접 풀어 보는 것을 보면서 자주 막히는 지점에 교재와 문제를 맞춥니다.</p>
+          <div class="mini-tag">아는 문제를 또 틀리는 아이에게</div>
+        </article>
+        <article class="feature reveal" style="--d:160ms">
+          <span class="f-num">03</span>
+          <h3>영어, 문장을 끊어 읽습니다</h3>
+          <p>단어를 알아도 긴 문장에서 멈추는 아이. 해석이 막히는 자리를 찾고, 끊어 읽는 힘을 붙입니다.</p>
+          <div class="mini-tag">단어는 아는데 해석이 막히는 아이에게</div>
+        </article>
+      </div>
+
+      <div class="timetable reveal">
+        <div class="tt-head">
+          <h3>평일반 수업 시간</h3>
+          <span class="tt-badge">회당</span>
+        </div>
+        <div class="tt-row">
+          <span class="tt-grade">예비초5, 6</span>
+          <span class="tt-bar"><i style="--w:62%"></i></span>
+          <span class="tt-time">월수금 1시간 / 화목 1시간 30분</span>
+        </div>
+        <div class="tt-row">
+          <span class="tt-grade">예비중1</span>
+          <span class="tt-bar"><i style="--w:88%"></i></span>
+          <span class="tt-time">월수금 1시간 30분 / 화목 2시간 15분</span>
+        </div>
+        <p class="tt-note">모집 대상은 예비초5, 6과 예비중1 영어, 수학입니다. 학년과 희망 과목을 알려 주시면 반별 시간표를 안내해 드립니다.</p>
+      </div>
+
+      <!-- 6F DAY / MAZE -->
+      <div class="day-wrap">
+        <div class="day-copy reveal">
+          <p class="eyebrow"><span class="dot"></span> 6층의 쉬는 시간</p>
+          <h3>휴대폰 대신 <span class="mark">미로 한 장</span>.</h3>
+          <p>공드림에서는 쉬는 시간에 미로찾기와 색칠, 간단한 만들기를 준비합니다. 학원 이름과 KEY가 숨어 있는 미로도 직접 만들었습니다.</p>
+          <p class="tiny">학원 블로그에 올라온 실제 이야기입니다. 초4 영어단어 1,500개를 달성한 날에는 호떡 파티도 했습니다.</p>
+          <a class="link-arrow" href="https://blog.naver.com/qwe19" target="_blank" rel="noopener">블로그에서 공드림 이야기 보기 <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+
+        <div class="maze-card reveal" style="--d:120ms">
+          <div class="maze-top">
+            <span class="maze-title">KEY 미로</span>
+            <span class="maze-time">쉬는 시간 10분</span>
+          </div>
+          <svg class="maze" viewBox="0 0 320 190" role="img" aria-label="출발점에서 열쇠까지 이어지는 미로 그림">
+            <defs>
+              <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse">
+                <path d="M16 0H0v16" fill="none" stroke="currentColor" stroke-opacity=".12" stroke-width="1"/>
+              </pattern>
+            </defs>
+            <rect x="0" y="0" width="320" height="190" fill="url(#grid)"/>
+            <g class="maze-walls" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round">
+              <path d="M20 30h90M20 30v40M110 30v50M64 80h46M20 110h44M64 110v50M20 160h120"/>
+              <path d="M150 20v70M150 90h50M200 50v70M230 30h60M290 30v60M230 120h60"/>
+              <path d="M110 130h50M160 130v40M160 170h60M260 150v-20M260 150h40"/>
+              <path d="M200 90v20M200 110h30"/>
+            </g>
+            <path id="mazePath" class="maze-route" d="M28 168h24v-30h36v-30h48v-36h44v28h40v-40h52v32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 7"/>
+            <circle id="mazeDot" class="maze-dot" cx="28" cy="168" r="6"/>
+            <g id="mazeKey" class="maze-key" transform="translate(272 30)" opacity="0">
+              <circle cx="0" cy="0" r="5.4" fill="none" stroke="currentColor" stroke-width="2.4"/>
+              <path d="M4 4l9 9M9 9l4-4M12 12l4-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+            </g>
+          </svg>
+          <div class="maze-foot">
+            <p>출발점에서 열쇠까지, 길을 따라가 볼까요?</p>
+            <button type="button" class="btn btn-small" id="mazeBtn">미로 따라가기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9F -->
+  <section class="sec key-sec" id="key">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow"><span class="dot"></span> 9층 목동키</p>
+        <h2>내신과 입시를<br>한 흐름으로 <span class="mark">봅니다</span>.</h2>
+        <p class="sec-sub">2018년 구래동에서 문을 연 국영수 학원. 소수정예 수업과 자습 관리로 중등 내신부터 고등 입시까지 이어갑니다.</p>
+      </div>
+
+      <div class="key-grid">
+        <article class="k-card reveal">
+          <div class="k-top"><svg aria-hidden="true"><use href="#i-layers"/></svg><span>내신</span></div>
+          <h3>내신은 범위부터 다릅니다</h3>
+          <p>학교별 시험 범위와 출제 흐름에 맞춰 수업을 짭니다. 중등 첫 시험부터 고등 내신까지 같은 기준으로 봅니다.</p>
+        </article>
+        <article class="k-card reveal" style="--d:80ms">
+          <div class="k-top"><svg aria-hidden="true"><use href="#i-star"/></svg><span>수업</span></div>
+          <h3>소수정예, 1회 청강</h3>
+          <p>수업 분위기와 선생님을 먼저 보고 결정하실 수 있도록 1회 청강을 안내합니다. 아이에게 맞는 반인지 확인해 보세요.</p>
+        </article>
+        <article class="k-card reveal" style="--d:160ms">
+          <div class="k-top"><svg aria-hidden="true"><use href="#i-key"/></svg><span>자습</span></div>
+          <h3>키플랜 자습</h3>
+          <p>자습 계획까지 직접 세워 주는 관리. 학원에 온 시간이 계획대로 쓰이도록 함께 짭니다.</p>
+        </article>
+      </div>
+
+      <div class="key-strip reveal">
+        <div class="ks-item"><b>영어</b><span>내신과 독해</span></div>
+        <div class="ks-item"><b>수학</b><span>내신과 심화</span></div>
+        <div class="ks-item"><b>국어</b><span>내신과 독해</span></div>
+        <div class="ks-item"><b>중등, 고등</b><span>2018년 개원</span></div>
+      </div>
+
+      <div class="review-strip reveal">
+        <div class="rs-head">
+          <h3>6층 네이버 방문자 리뷰에서</h3>
+          <span class="rs-date">2026년 12월 11일 기준, 방문자 리뷰 39건</span>
+        </div>
+        <div class="rs-chips">
+          <span class="rs-chip"><b>11</b> 맞춤 지도를 잘해줘요</span>
+          <span class="rs-chip"><b>8</b> 학생 관리가 철저해요</span>
+          <span class="rs-chip"><b>8</b> 선생님이 열정적이에요</span>
+          <span class="rs-chip"><b>5</b> 수업이 체계적이에요</span>
+        </div>
+        <a class="link-arrow" href="https://map.naver.com/p/entry/place/1539602718" target="_blank" rel="noopener">네이버 플레이스에서 리뷰 보기 <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- BRIDGE -->
+  <section class="sec bridge-sec" id="bridge">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow"><span class="dot"></span> 6층에서 9층으로</p>
+        <h2>학원을 옮기며<br>다시 적응할 일 없이.</h2>
+        <p class="sec-sub">같은 건물, 같은 기준. 단계를 눌러 공부가 어떻게 이어지는지 확인해 보세요.</p>
+      </div>
+
+      <div class="bridge reveal">
+        <div class="bridge-line"><i></i></div>
+        <button type="button" class="bp is-on" data-stage="0"><span class="bp-floor">6F</span><b>예비초5, 6</b></button>
+        <button type="button" class="bp" data-stage="1"><span class="bp-floor">6F</span><b>예비중1</b></button>
+        <button type="button" class="bp" data-stage="2"><span class="bp-floor">9F</span><b>중등</b></button>
+        <button type="button" class="bp" data-stage="3"><span class="bp-floor">9F</span><b>고등</b></button>
+      </div>
+
+      <div class="bridge-detail reveal">
+        <div class="bd-panel is-on" data-stage-panel="0">
+          <span class="floor-chip lime">6F 공드림</span>
+          <h3>풀이 습관을 만드는 시기</h3>
+          <p>아는 문제를 또 틀리는 아이에게는 정답보다 과정이 필요합니다. 주 2회, 평일 수업으로 부담을 낮추고 수학 풀이와 영어 끊어 읽기를 잡습니다.</p>
+        </div>
+        <div class="bd-panel" data-stage-panel="1" hidden>
+          <span class="floor-chip lime">6F 공드림</span>
+          <h3>중등 첫 시험 전, 기준을 맞추는 시기</h3>
+          <p>중등 첫 시험은 초등과 다릅니다. 서술형과 풀이 과정을 미리 연습하고, 9층 목동키와 같은 기준으로 내신을 준비합니다.</p>
+        </div>
+        <div class="bd-panel" data-stage-panel="2" hidden>
+          <span class="floor-chip navy">9F 목동키</span>
+          <h3>내신을 쌓는 시기</h3>
+          <p>학교별 범위에 맞춘 소수정예 수업. 1회 청강으로 수업을 먼저 확인하고, 키플랜 자습으로 스스로 공부하는 시간을 만듭니다.</p>
+        </div>
+        <div class="bd-panel" data-stage-panel="3" hidden>
+          <span class="floor-chip navy">9F 목동키</span>
+          <h3>입시로 방향을 잡는 시기</h3>
+          <p>내신과 모의고사 흐름을 함께 보며 고등 3년을 설계합니다. 중등 때 쌓은 습관을 그대로 이어 갑니다.</p>
+        </div>
+      </div>
+
+      <div class="one-building reveal">
+        <div class="ob-arrow"><span>6F</span><i></i><span>9F</span></div>
+        <p>같은 건물에서 학습 이력을 이어 봅니다. 6층에서 시작한 아이가 9층으로 올라가도, 다시 설명하지 않아도 됩니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIAGNOSTIC -->
+  <section class="sec dx-sec" id="diagnose">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow"><span class="dot"></span> 3단계 학습 진단</p>
+        <h2>우리 아이에게 맞는 층은<br><span class="mark">어디일까요?</span></h2>
+        <p class="sec-sub">학년, 지금의 고민, 목표를 고르면 6층과 9층 중 어디서 시작하면 좋을지 정리해 드립니다. 30초면 충분합니다.</p>
+      </div>
+
+      <div class="dx reveal" id="dx">
+        <div class="dx-head">
+          <div class="dx-progress" aria-hidden="true"><i id="dxBar"></i></div>
+          <span class="dx-step-label" id="dxStepLabel">1 / 3</span>
+        </div>
+
+        <div class="dx-body">
+          <div class="dx-step is-on" data-step="1">
+            <h3>아이의 학년을 골라 주세요</h3>
+            <div class="dx-opts">
+              <button type="button" data-group="grade" data-value="s56"><b>예비초5, 6</b><small>초등 고학년</small></button>
+              <button type="button" data-group="grade" data-value="p1"><b>예비중1</b><small>중등 첫 시험 전</small></button>
+              <button type="button" data-group="grade" data-value="m"><b>중등</b><small>중1, 2, 3</small></button>
+              <button type="button" data-group="grade" data-value="h"><b>고등</b><small>고1, 2, 3</small></button>
+            </div>
+          </div>
+
+          <div class="dx-step" data-step="2" hidden>
+            <h3>요즘 가장 신경 쓰이는 건 무엇인가요?</h3>
+            <div class="dx-opts">
+              <button type="button" data-group="concern" data-value="careless"><b>아는 문제를 또 틀려요</b><small>풀이 과정이 비어요</small></button>
+              <button type="button" data-group="concern" data-value="reading"><b>단어는 아는데 해석이 막혀요</b><small>긴 문장에서 멈춰요</small></button>
+              <button type="button" data-group="concern" data-value="load"><b>학원 가는 게 버거워요</b><small>주말까지 힘들어요</small></button>
+              <button type="button" data-group="concern" data-value="grade"><b>내신이 안 올라요</b><small>범위를 놓치고 있어요</small></button>
+              <button type="button" data-group="concern" data-value="admission"><b>입시가 막막해요</b><small>방향을 못 잡겠어요</small></button>
+            </div>
+          </div>
+
+          <div class="dx-step" data-step="3" hidden>
+            <h3>가장 먼저 이루고 싶은 목표는요?</h3>
+            <div class="dx-opts">
+              <button type="button" data-group="goal" data-value="base"><b>기초 구멍 메우기</b><small>흔들리지 않게</small></button>
+              <button type="button" data-group="goal" data-value="inner"><b>중등 내신 잡기</b><small>첫 시험부터</small></button>
+              <button type="button" data-group="goal" data-value="exam"><b>고등 입시 준비</b><small>방향을 정하고</small></button>
+              <button type="button" data-group="goal" data-value="habit"><b>꾸준한 습관</b><small>오래 다니기</small></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="dx-foot">
+          <button type="button" class="link-btn" id="dxBack" hidden>이전 단계</button>
+          <span class="dx-hint" id="dxHint">항목을 누르면 다음 단계로 넘어갑니다</span>
+        </div>
+      </div>
+
+      <div class="dx-result" id="dxResult" hidden aria-live="polite">
+        <div class="dr-top">
+          <span class="floor-chip" id="drChip">6F 공드림</span>
+          <span class="dr-match" id="drMatch">추천 시작점</span>
+        </div>
+        <h3 id="drTitle">공드림에서 시작해 보세요</h3>
+        <p class="dr-reason" id="drReason"></p>
+        <ul class="dr-list" id="drList"></ul>
+        <div class="dr-actions">
+          <a class="btn btn-primary" id="drCta" href="https://pf.kakao.com/_yHlpxb" target="_blank" rel="noopener">이 플랜으로 상담하기</a>
+          <button type="button" class="btn btn-ghost" id="drCopy">플랜 문장 복사</button>
+          <button type="button" class="btn btn-text" id="drReset">다시 진단</button>
+        </div>
+        <p class="tiny">진단은 상담을 돕기 위한 안내입니다. 최종 반 배정은 상담과 레벨 확인 후 정해집니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- NUMBERS -->
+  <section class="sec num-sec" id="numbers">
+    <div class="wrap">
+      <div class="num-grid">
+        <div class="num reveal">
+          <b data-count="2018">2018</b>
+          <span>구래동에서 개원</span>
+        </div>
+        <div class="num reveal" style="--d:70ms">
+          <b><span data-count="8">8</span><i>년 넘게</i></b>
+          <span>같은 자리에서</span>
+        </div>
+        <div class="num reveal" style="--d:140ms">
+          <b><span data-count="346">346</span><i>m</i></b>
+          <span>구래역 4번 출구, 6층 기준</span>
+        </div>
+        <div class="num reveal" style="--d:210ms">
+          <b><span data-count="2">2</span><i>개 층</i></b>
+          <span>같은 건물, 같은 기준</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISIT -->
+  <section class="sec visit-sec" id="visit">
+    <div class="wrap visit-grid">
+      <div class="visit-copy reveal">
+        <p class="eyebrow"><span class="dot"></span> 오시는 길</p>
+        <h2>구래역 4번 출구에서<br><span class="mark">도보 6분</span>.</h2>
+        <p>다이소 옆, 신한은행 건물입니다. 6층은 공드림, 9층은 목동키입니다.</p>
+
+        <div class="addr-card">
+          <div class="addr-row">
+            <span class="addr-k">주소</span>
+            <b>경기 김포시 김포한강9로 73<br>김포센트럴프라자</b>
+          </div>
+          <div class="addr-row">
+            <span class="addr-k">층</span>
+            <span>6층 606호 공드림 / 9층 904호, 905호 목동키</span>
+          </div>
+          <div class="addr-row">
+            <span class="addr-k">등록</span>
+            <span>학원등록번호 제1562호</span>
+          </div>
+          <div class="addr-actions">
+            <button type="button" class="btn btn-small" id="copyAddr">주소 복사</button>
+            <a class="btn btn-small btn-ghost" href="https://map.naver.com/p/entry/place/1539602718" target="_blank" rel="noopener">6층 지도</a>
+            <a class="btn btn-small btn-ghost" href="https://map.naver.com/p/entry/place/1299286637" target="_blank" rel="noopener">9층 지도</a>
+          </div>
+        </div>
+
+        <div class="hours">
+          <div class="hour-row">
+            <span class="floor-chip lime">6F</span>
+            <div><b>평일반</b><span>토요일 수업 없음. 월수금 또는 화목. 반별 시간표는 상담 후 안내합니다.</span></div>
+          </div>
+          <div class="hour-row">
+            <span class="floor-chip navy">9F</span>
+            <div><b>월~금 14:00 ~ 22:00</b><span>토, 일 11:00 ~ 16:00. 휴무는 학원 일정에 따라 달라질 수 있습니다.</span></div>
+          </div>
+          <p class="tiny">2026년 12월 25일과 12월 29일부터 1월 2일까지는 학원 휴무입니다.</p>
+        </div>
+      </div>
+
+      <div class="visit-visual reveal" style="--d:100ms">
+        <div class="mini-map" aria-hidden="true">
+          <div class="mm-road r1"></div>
+          <div class="mm-road r2"></div>
+          <div class="mm-block b1"><span>다이소</span></div>
+          <div class="mm-block b2"><span>신한은행</span></div>
+          <div class="mm-tower">
+            <span class="mt-floor m6">6F 공드림</span>
+            <span class="mt-floor m9">9F 목동키</span>
+            <span class="mt-base"></span>
+            <span class="mt-pin"><svg aria-hidden="true"><use href="#i-pin"/></svg></span>
+          </div>
+          <div class="mm-station"><b>구래역</b><span>4번 출구 346m</span></div>
+          <div class="mm-dash"></div>
+        </div>
+        <p class="map-note">지도는 위치를 이해하기 쉽게 그린 그림입니다. 정확한 길 안내는 네이버 지도에서 확인해 주세요.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec faq-sec" id="faq">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow"><span class="dot"></span> 자주 묻는 질문</p>
+        <h2>궁금한 점을 <span class="mark">먼저</span>.</h2>
+      </div>
+      <div class="faq reveal">
+        <details>
+          <summary>6층 공드림과 9층 목동키는 무엇이 다른가요?</summary>
+          <div class="faq-a">공드림은 목동키가 만든 평일 영어, 수학반입니다. 6층에서 초등 고학년과 예비중1을 보고, 9층에서는 중등과 고등의 내신, 입시를 봅니다. 같은 건물에서 학습 이력을 이어 갑니다.</div>
+        </details>
+        <details>
+          <summary>토요일에도 수업이 있나요?</summary>
+          <div class="faq-a">6층 공드림은 토요일 수업이 없습니다. 월, 수, 금반과 화, 목반으로 운영합니다. 9층 목동키는 토, 일 11:00부터 16:00까지 운영합니다.</div>
+        </details>
+        <details>
+          <summary>수강료는 얼마인가요?</summary>
+          <div class="faq-a">학년과 희망 과목에 따라 반이 달라집니다. 아이의 학년과 과목을 알려 주시면 반별 시간표와 수강료를 함께 안내해 드립니다.</div>
+        </details>
+        <details>
+          <summary>중간에 9층으로 올라가면 다시 적응해야 하나요?</summary>
+          <div class="faq-a">같은 건물, 같은 기준으로 수업합니다. 6층에서 다룬 풀이 과정과 학습 기록을 이어 받아 9층에서 출발점을 다시 잡지 않아도 됩니다.</div>
+        </details>
+        <details>
+          <summary>상담은 어떻게 신청하나요?</summary>
+          <div class="faq-a">아래 상담 바에서 카카오톡 채널, 네이버 블로그, 네이버 플레이스로 문의하실 수 있습니다. 아이의 학년과 과목을 함께 알려 주시면 안내가 빠릅니다.</div>
+        </details>
+        <details>
+          <summary>차를 가져가도 되나요?</summary>
+          <div class="faq-a">건물 주차가 가능합니다. 자세한 주차 안내는 방문 전에 카카오톡 채널로 확인해 주세요.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="final" id="contact">
+    <div class="wrap final-in reveal">
+      <p class="eyebrow"><span class="dot"></span> 지금, 어느 층에서 시작할까요</p>
+      <h2>6층에서 만나고,<br>9층에서 이어갑니다.</h2>
+      <p>아이의 학년과 지금 고민을 알려 주시면, 어느 층에서 시작하면 좋을지 함께 정리해 드립니다.</p>
+      <div class="cta-row center">
+        <a class="btn btn-primary btn-lg" href="https://pf.kakao.com/_yHlpxb" target="_blank" rel="noopener">
+          <span>카카오톡 채널로 상담</span>
+          <svg aria-hidden="true"><use href="#i-chat"/></svg>
+        </a>
+        <a class="btn btn-ghost btn-lg" href="https://blog.naver.com/qwe19" target="_blank" rel="noopener">블로그에서 보기</a>
+      </div>
+      <button type="button" class="treasure" id="keySpotFoot" aria-label="발밑에서 열쇠 찾기">
+        <svg aria-hidden="true"><use href="#i-key"/></svg>
+        <span>여기 뭔가 숨어 있는데?</span>
+      </button>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <b>공드림 6F</b> / <b>목동키 9F</b>
+      <span>구래동 영어, 수학</span>
+    </div>
+    <div class="foot-info">
+      <span>경기 김포시 김포한강9로 73 김포센트럴프라자 6층 606호, 9층 904호, 905호</span>
+      <span>학원등록번호 제1562호</span>
+      <span>수업 일정과 휴무는 학원 사정에 따라 달라질 수 있습니다.</span>
+    </div>
+    <div class="foot-links">
+      <a href="https://blog.naver.com/qwe19" target="_blank" rel="noopener">블로그</a>
+      <a href="https://www.instagram.com/mdkeymath_1/" target="_blank" rel="noopener">인스타그램</a>
+      <a href="https://pf.kakao.com/_yHlpxb" target="_blank" rel="noopener">카카오톡 채널</a>
+      <a href="https://linktr.ee/mdkeymath" target="_blank" rel="noopener">링크 모음</a>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING CONSULT BAR -->
+<nav class="float-bar" aria-label="상담 바로가기">
+  <a class="fb-item fb-primary" href="https://pf.kakao.com/_yHlpxb" target="_blank" rel="noopener">
+    <svg aria-hidden="true"><use href="#i-chat"/></svg>
+    <span>상담</span>
+  </a>
+  <a class="fb-item" href="https://blog.naver.com/qwe19" target="_blank" rel="noopener">
+    <svg aria-hidden="true"><use href="#i-blog"/></svg>
+    <span>블로그</span>
+  </a>
+  <a class="fb-item" href="https://www.instagram.com/mdkeymath_1/" target="_blank" rel="noopener">
+    <svg aria-hidden="true"><use href="#i-insta"/></svg>
+    <span>인스타</span>
+  </a>
+  <a class="fb-item" href="https://map.naver.com/p/entry/place/1539602718" target="_blank" rel="noopener">
+    <svg aria-hidden="true"><use href="#i-pin"/></svg>
+    <span>지도</span>
+  </a>
+</nav>
+
+<div class="toast-stack" id="toasts" aria-live="polite"></div>
+
+<!-- TREASURE MODAL -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+  <div class="modal-card">
+    <div class="modal-stamp" aria-hidden="true"><svg><use href="#i-key"/></svg></div>
+    <p class="eyebrow"><span class="dot"></span> 탐험 완료</p>
+    <h2 id="modalTitle">보물 열쇠 3개를 모두 찾았어요!</h2>
+    <p>공드림 탐험대가 된 걸 환영합니다. 쉬는 시간에는 미로 한 장, 단어 1,500개를 달성한 날에는 호떡 파티. 공부와 재미를 함께 챙기는 6층입니다.</p>
+    <div class="modal-badges">
+      <span>KEY 1</span><span>KEY 2</span><span>KEY 3</span>
+    </div>
+    <div class="modal-actions">
+      <a class="btn btn-primary" href="https://blog.naver.com/qwe19" target="_blank" rel="noopener">공드림 이야기 보러 가기</a>
+      <button type="button" class="btn btn-ghost" id="modalClose">닫기</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
