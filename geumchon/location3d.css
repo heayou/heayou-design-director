@@ -3,7 +3,7 @@
 
 .stage{
   position:relative;margin-top:30px;
-  height:clamp(430px,45vw,585px);
+  height:clamp(420px,42vw,545px);
   border-radius:26px;overflow:hidden;
   background:#F1F7F3;
   border:1px solid #DAE6E0;
