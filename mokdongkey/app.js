@@ -398,6 +398,7 @@
       return;
     }
     mazeRunning = true;
+    if (mazeDot) mazeDot.style.opacity = '1';
     sfx.click();
     if (mazeBtn) { mazeBtn.disabled = true; mazeBtn.textContent = '길을 따라가는 중'; }
     const len = mazePath.getTotalLength();
@@ -412,6 +413,7 @@
         requestAnimationFrame(step);
       } else {
         if (mazeKey) mazeKey.style.opacity = '1';
+        if (mazeDot) mazeDot.style.opacity = '0';
         mazeRunning = false;
         if (mazeBtn) { mazeBtn.disabled = false; mazeBtn.textContent = '다시 따라가기'; }
         collectKey('maze');

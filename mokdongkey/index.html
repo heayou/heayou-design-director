@@ -413,17 +413,35 @@
               </pattern>
             </defs>
             <rect x="0" y="0" width="320" height="190" fill="url(#grid)"/>
-            <g class="maze-walls" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round">
-              <path d="M20 30h90M20 30v40M110 30v50M64 80h46M20 110h44M64 110v50M20 160h120"/>
-              <path d="M150 20v70M150 90h50M200 50v70M230 30h60M290 30v60M230 120h60"/>
-              <path d="M110 130h50M160 130v40M160 170h60M260 150v-20M260 150h40"/>
-              <path d="M200 90v20M200 110h30"/>
+            <g class="maze-walls" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round">
+              <path d="M48 44V74"/>
+              <path d="M48 134V164"/>
+              <path d="M82 104V134"/>
+              <path d="M116 74V104"/>
+              <path d="M150 74V134"/>
+              <path d="M184 44V74"/>
+              <path d="M184 104V164"/>
+              <path d="M218 74V104"/>
+              <path d="M252 74V134"/>
+              <path d="M48 44H252"/>
+              <path d="M48 74H82"/>
+              <path d="M150 74H184"/>
+              <path d="M218 74H252"/>
+              <path d="M14 104H116"/>
+              <path d="M184 104H218"/>
+              <path d="M82 134H150"/>
+              <path d="M218 134H252"/>
+              <path d="M14 14V164"/>
+              <path d="M14 14H252"/>
+              <path d="M48 164H286"/>
+              <path d="M286 14V164"/>
             </g>
-            <path id="mazePath" class="maze-route" d="M28 168h24v-30h36v-30h48v-36h44v28h40v-40h52v32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 7"/>
-            <circle id="mazeDot" class="maze-dot" cx="28" cy="168" r="6"/>
-            <g id="mazeKey" class="maze-key" transform="translate(272 30)" opacity="0">
-              <circle cx="0" cy="0" r="5.4" fill="none" stroke="currentColor" stroke-width="2.4"/>
-              <path d="M4 4l9 9M9 9l4-4M12 12l4-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+            <path id="mazePath" class="maze-route" d="M31.0 149.0 L31.0 119.0 L65.0 119.0 L65.0 149.0 L99.0 149.0 L133.0 149.0 L167.0 149.0 L167.0 119.0 L167.0 89.0 L201.0 89.0 L201.0 59.0 L235.0 59.0 L269.0 59.0 L269.0 29.0" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+            <circle id="mazeDot" class="maze-dot" cx="31.0" cy="149.0" r="6"/>
+            <circle class="maze-start" cx="31.0" cy="149.0" r="11" fill="none" stroke="currentColor" stroke-width="2" opacity=".3"/>
+            <g id="mazeKey" class="maze-key" transform="translate(270 34)" opacity="0">
+              <circle cx="0" cy="0" r="5" fill="none" stroke="currentColor" stroke-width="2.3"/>
+              <path d="M-4 4l-8 8M-8 8l-3.5-3.5M-11 11l-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>
             </g>
           </svg>
           <div class="maze-foot">
