@@ -750,12 +750,4 @@
     const floatBar = $('.float-bar');
     floatBar?.setAttribute('aria-label', '상담 바로가기');
   }
-
-  // 첫 방문 안내
-  setTimeout(() => {
-    if (!sessionStorage.getItem('mdk-hi')) {
-      sessionStorage.setItem('mdk-hi', '1');
-      toast('엘리베이터 버튼으로 6층과 9층을 오가 보세요');
-    }
-  }, 1600);
 })();
