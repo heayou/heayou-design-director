@@ -21,14 +21,18 @@
 <link rel="preload" href="PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="shared.css">
 <script src="shared.js" defer></script>
+<link rel="stylesheet" href="location3d.css">
+<script src="location3d.js" defer></script>
 <style>
-  .phero{background:linear-gradient(180deg,#FCFDFD 0%,var(--paper) 100%);padding:64px 0 64px;border-bottom:1px solid var(--line)}
-  .phero-grid{display:grid;grid-template-columns:1fr 428px;gap:52px;align-items:center}
+  .phero{background:linear-gradient(180deg,#FBFDFC 0%,var(--paper) 100%);padding:54px 0 40px;border-bottom:1px solid var(--line)}
+  .phero-head{max-width:740px}
   .crumb{display:flex;align-items:center;gap:8px;font-size:11.5px;color:#8A978F}
   .crumb b{color:var(--green);font-weight:600}
-  h1{font-size:43px;margin-top:16px;line-height:1.3}
-  .phero .lede{margin-top:18px;max-width:500px;font-size:14.5px}
-  .addrrow{display:flex;align-items:center;gap:12px;margin-top:26px;flex-wrap:wrap}
+  h1{font-size:41px;margin-top:15px;line-height:1.28}
+  .phero .lede{margin-top:16px;max-width:560px;font-size:14.5px}
+  .phero .lede b{font-weight:700;color:#2C3733}
+
+  .addrrow{display:flex;align-items:center;gap:12px;margin-top:22px;flex-wrap:wrap}
   .addrbox{
     display:inline-flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);
     border-radius:10px;padding:12px 16px;font-size:12.5px;font-weight:600;color:#2C3733;
@@ -36,52 +40,18 @@
   .addrbox svg{flex:none}
   .callbig{display:inline-flex;align-items:center;gap:8px;font-size:19px;font-weight:700;color:var(--green);letter-spacing:-0.02em}
 
-  /* map */
-  .map{
-    position:relative;width:428px;height:352px;border-radius:20px;overflow:hidden;
-    background:#EDF3EF radial-gradient(rgba(180,200,190,.35) 1px, transparent 1px);
-    background-size:16px 16px;
-    border:1px solid #DCE7E1;box-shadow:0 18px 38px rgba(16,44,34,.08);
-  }
-  .blk{position:absolute;background:#E3ECE7;border-radius:6px}
-  .b1{left:18px;top:24px;width:118px;height:88px}
-  .b2{left:300px;top:24px;width:110px;height:86px}
-  .b3{left:20px;top:248px;width:110px;height:84px}
-  .b4{left:340px;top:250px;width:68px;height:78px}
-  .rd-h{position:absolute;left:-20px;right:-20px;top:150px;height:64px;background:#fff;border-top:1px solid #E1EBE5;border-bottom:1px solid #E1EBE5}
-  .rd-h:after{content:"";position:absolute;left:0;right:0;top:31px;border-top:1px dashed #DFE8E3}
-  .rd-name{position:absolute;right:16px;top:178px;font-size:9px;font-weight:600;letter-spacing:.12em;color:#B3C2BB}
-  .station{
-    position:absolute;left:24px;top:152px;width:138px;height:56px;background:#fff;
-    border:1px solid #D8E4DE;border-radius:10px;padding:0 9px;
-    display:flex;align-items:center;gap:8px;box-shadow:0 6px 14px rgba(16,44,34,.10);
-  }
-  .station .si{width:24px;height:24px;border-radius:50%;background:#2F6FB0;display:flex;align-items:center;justify-content:center;flex:none}
-  .station b{font-size:10.5px;font-weight:700;color:#2C3733;line-height:1.3;white-space:nowrap}
-  .station span{display:block;font-size:8.5px;color:#8A978F;margin-top:2px}
-  .path{position:absolute;left:164px;top:181px;width:86px;border-top:2px dashed #2C7A5D}
-  .path:after{content:"";position:absolute;right:-2px;top:-4px;width:8px;height:8px;border-radius:50%;background:#2C7A5D}
-  .dist{
-    position:absolute;left:170px;top:116px;background:var(--green);color:#fff;border-radius:100px;
-    padding:6px 12px;font-size:9.5px;font-weight:600;letter-spacing:-0.004em;
-    box-shadow:0 6px 14px rgba(14,77,58,.20);
-  }
-  .pin{position:absolute;left:257px;top:158px;width:38px;height:38px}
-  .pin .head{
-    width:38px;height:38px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--green);
-    display:flex;align-items:center;justify-content:center;box-shadow:0 8px 16px rgba(14,77,58,.28);
-  }
-  .pin .head i{transform:rotate(45deg);width:12px;height:12px;border-radius:3px;background:#fff;display:block}
-  .pinlbl{
-    position:absolute;left:200px;top:218px;width:134px;background:#fff;border:1px solid #D8E4DE;
-    border-radius:9px;padding:8px 8px 7px;text-align:center;box-shadow:0 6px 14px rgba(16,44,34,.10);
-  }
-  .pinlbl b{display:block;font-size:10.5px;font-weight:700;color:#0E4D3A;letter-spacing:-0.012em}
-  .pinlbl span{display:block;font-size:8.5px;color:#8A978F;margin-top:2px}
-  .mapcap{margin-top:9px;text-align:right;font-size:9px;color:#9BAAA2;letter-spacing:-0.002em}
+  .stage-note{display:flex;align-items:flex-start;gap:6px;margin-top:11px;font-size:10.5px;line-height:1.55;color:#8A978F;letter-spacing:-0.004em}
+  .stage-note svg{flex:none;margin-top:1px}
+
+  .quickbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:20px;flex-wrap:wrap}
+  .quick-info{display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-width:0}
+  .quick-acts{display:flex;gap:8px;flex-wrap:wrap}
+  .quick-acts .btn{height:46px;font-size:12.5px;padding:0 16px;border-radius:10px}
+  .quick-acts .btn svg{flex:none}
+  .quick-acts .btn.is-copied{background:var(--green);border-color:var(--green);color:#fff}
 
   /* gallery */
-  .gallery{background:#fff;padding:78px 0 80px}
+  .gallery{background:#fff;padding:74px 0 78px}
   .gal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
   .gal{position:relative;border-radius:16px;overflow:hidden;box-shadow:0 14px 30px rgba(16,44,34,.10)}
   .gal img{width:100%;height:220px;object-fit:cover}
@@ -96,7 +66,7 @@
   .gal.g3 img{object-position:50% 50%}
 
   /* hours + directions */
-  .info{background:var(--paper);border-top:1px solid var(--line);padding:78px 0 82px}
+  .info{background:var(--paper);border-top:1px solid var(--line);padding:74px 0 78px}
   .info-grid{display:grid;grid-template-columns:1fr 460px;gap:24px;align-items:start}
   .hbx{background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px 32px 24px}
   .hbx .hh{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
@@ -147,63 +117,57 @@
   .strip h2{color:#fff;font-size:24px;letter-spacing:-0.028em}
   .strip p{margin-top:8px;font-size:12.5px;color:#C0D9CD;letter-spacing:-0.008em}
   .strip .acts{display:flex;gap:10px;flex:none}
-</style>
 
-<style>
-.phero-grid > *{min-width:0}
-.mapwrap{position:relative;width:100%;max-width:100%;min-width:0;height:352px;overflow:hidden}
-@media (min-width:769px) and (max-width:1024px){.mapwrap{max-width:428px}}
-.map{transform-origin:top left}
-.mapacts{display:flex;gap:8px;margin-top:12px}
-.mapacts .btn{flex:1;height:46px;font-size:12.5px;padding:0 10px}
-@media (max-width:1024px){
-  .phero{padding:48px 0 50px}
-  .phero-grid{grid-template-columns:1fr;gap:30px}
-  .phero .lede{max-width:none}
-  .info-grid{grid-template-columns:1fr;gap:16px}
-  .gal-grid{grid-template-columns:1fr 1fr}
-  .gal-grid .gal:last-child{grid-column:1 / -1}
-}
-@media (max-width:768px){
-  .phero{padding:32px 0 36px}
-  h1{font-size:26px;margin-top:12px}
-  .phero .lede{font-size:13.5px;margin-top:14px}
-  .addrrow{gap:10px;margin-top:18px}
-  .addrbox{font-size:11.5px;padding:10px 13px;border-radius:9px}
-  .callbig{font-size:17px}
-  .mapacts .btn{height:44px;font-size:11.5px}
-  .mapcap{text-align:left;font-size:9px;margin-top:8px}
+  @media (max-width:1024px){
+    .phero{padding:44px 0 34px}
+    h1{font-size:34px}
+    .info-grid{grid-template-columns:1fr;gap:16px}
+    .gal-grid{grid-template-columns:1fr 1fr}
+    .gal-grid .gal:last-child{grid-column:1 / -1}
+  }
+  @media (max-width:768px){
+    .phero{padding:30px 0 28px}
+    h1{font-size:27px;margin-top:12px;line-height:1.34}
+    .phero .lede{font-size:13.5px;margin-top:14px}
+    .addrrow{gap:10px;margin-top:18px}
+    .addrbox{font-size:11.5px;padding:10px 13px;border-radius:9px}
+    .callbig{font-size:17px}
+    .quickbar{flex-direction:column;align-items:stretch;gap:12px;margin-top:16px}
+    .quick-info{justify-content:flex-start;gap:10px}
+    .quick-acts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}
+    .quick-acts .btn{height:44px;font-size:11.5px;padding:0 8px;border-radius:10px}
+    .stage-note{font-size:10px}
 
-  .gallery{padding:44px 0 46px}
-  .gal-grid{grid-template-columns:1fr;gap:10px;margin-top:22px}
-  .gal-grid .gal:last-child{grid-column:auto}
-  .gal img{height:188px}
-  .gal .cap{padding:16px 15px 13px}
-  .gal .cap b{font-size:12px}
+    .gallery{padding:40px 0 44px}
+    .gal-grid{grid-template-columns:1fr;gap:10px;margin-top:22px}
+    .gal-grid .gal:last-child{grid-column:auto}
+    .gal img{height:188px}
+    .gal .cap{padding:16px 15px 13px}
+    .gal .cap b{font-size:12px}
 
-  .info{padding:44px 0 46px}
-  .info-grid{grid-template-columns:1fr;gap:12px}
-  .hbx{padding:22px 18px 18px;border-radius:16px}
-  .nightbadge{font-size:9.5px;padding:5px 10px}
-  table.hrs{margin-top:8px}
-  table.hrs th{font-size:9.5px;padding:9px 0}
-  table.hrs td{font-size:12.5px;padding:12px 0}
-  table.hrs tr.hol td{padding-left:8px;padding-right:8px}
-  .hnote{font-size:10px}
-  .dirs{padding:22px 18px 20px;border-radius:16px}
-  .drow{gap:12px;padding:15px 0}
-  .drow b{font-size:12px}
-  .drow p{font-size:11px}
-  .slotbox{padding:18px 16px}
-  .busrow{flex-wrap:wrap}
-  .busrow span{flex:1 1 100%;height:36px;font-size:10px}
+    .info{padding:44px 0 46px}
+    .info-grid{grid-template-columns:1fr;gap:12px}
+    .hbx{padding:22px 18px 18px;border-radius:16px}
+    .nightbadge{font-size:9.5px;padding:5px 10px}
+    table.hrs{margin-top:8px}
+    table.hrs th{font-size:9.5px;padding:9px 0}
+    table.hrs td{font-size:12.5px;padding:12px 0}
+    table.hrs tr.hol td{padding-left:8px;padding-right:8px}
+    .hnote{font-size:10px}
+    .dirs{padding:22px 18px 20px;border-radius:16px}
+    .drow{gap:12px;padding:15px 0}
+    .drow b{font-size:12px}
+    .drow p{font-size:11px}
+    .slotbox{padding:18px 16px}
+    .busrow{flex-wrap:wrap}
+    .busrow span{flex:1 1 100%;height:36px;font-size:10px}
 
-  .strip{padding:32px 0}
-  .strip .wrap{flex-direction:column;align-items:stretch;gap:16px}
-  .strip h2{font-size:19px;line-height:1.44}
-  .strip p{font-size:11.5px;line-height:1.6}
-  .strip .acts{flex-direction:column;gap:8px}
-}
+    .strip{padding:32px 0}
+    .strip .wrap{flex-direction:column;align-items:stretch;gap:16px}
+    .strip h2{font-size:19px;line-height:1.44}
+    .strip p{font-size:11.5px;line-height:1.6}
+    .strip .acts{flex-direction:column;gap:8px}
+  }
 </style>
 </head>
 <body>
@@ -250,45 +214,87 @@
   </header>
 
   <section class="phero">
-    <div class="wrap phero-grid">
-      <div>
+    <div class="wrap">
+      <div class="phero-head">
         <div class="crumb"><span>홈</span><span>/</span><b>오시는 길</b></div>
         <h1>금촌역 1번 출구 도보 4분,<br><em>중앙로 메인 대로변</em></h1>
-        <p class="lede">역에서 나와 중앙로를 따라 오시면 됩니다. 배스킨라빈스 바로 옆, 1층 매장이라 유모차나 카트로도 편하게 들어오실 수 있습니다.</p>
-        <div class="addrrow">
+        <p class="lede">역에서 1번 출구로 나와 중앙로를 따라 오시면 됩니다. 배스킨라빈스 바로 옆 1층 매장이라 유모차나 카트로도 편하게 들어오실 수 있습니다.</p>
+      </div>
+
+      <div class="stage" id="stage3d" aria-label="금촌역 1번 출구에서 금촌녹십자약국까지 3D 입체 약도. 드래그해서 회전하고, 핀을 눌러 위치를 확인할 수 있습니다.">
+        <canvas class="stage-canvas" id="stage3dCanvas" aria-hidden="true"></canvas>
+        <noscript><div class="stage-nojs">3D 약도를 표시하려면 자바스크립트를 켜 주세요. 아래 네이버 지도, 카카오맵 버튼으로 위치를 확인하실 수 있습니다.</div></noscript>
+
+        <div class="stage-top">
+          <span class="stage-badge"><i></i>3D 오시는 길<em>166m</em></span>
+          <span class="stage-hint" id="stageHint">드래그해서 돌려 보세요</span>
+          <button type="button" class="stage-reset" id="stageReset">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#3F4C46" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+            전체 보기
+          </button>
+        </div>
+
+        <div class="pins" id="stagePins">
+          <button type="button" class="locpin" data-pin="station" aria-label="금촌역 1번 출구 위치 보기">
+            <span class="locpin-body"><i>1</i><b>금촌역 1번 출구</b></span>
+          </button>
+          <button type="button" class="locpin" data-pin="cross" aria-label="중앙로 횡단보도 위치 보기">
+            <span class="locpin-body"><i>2</i><b>횡단보도</b></span>
+          </button>
+          <button type="button" class="locpin" data-pin="bus" aria-label="버스 정류장 위치 보기">
+            <span class="locpin-body"><i>3</i><b>버스 정류장</b></span>
+          </button>
+          <button type="button" class="locpin" data-pin="baskin" data-compact="1" aria-label="배스킨라빈스 위치 보기">
+            <span class="locpin-body"><i>4</i><b>배스킨라빈스</b></span>
+          </button>
+          <button type="button" class="locpin" data-pin="pharm" aria-label="금촌녹십자약국 위치 보기">
+            <span class="locpin-body"><i>5</i><b>금촌녹십자약국</b></span>
+          </button>
+        </div>
+
+        <div class="bubble" id="stageBubble" role="status" aria-live="polite" aria-hidden="true">
+          <button type="button" class="bubble-x" id="bubbleClose" aria-label="안내 닫기">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#7C8A83" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+          <span class="bubble-tag"></span>
+          <b class="bubble-title"></b>
+          <p class="bubble-desc"></p>
+        </div>
+
+        <div class="stage-bottom">
+          <div class="simcol">
+            <div class="simsteps" id="simSteps">
+              <span class="simstep" data-step="1"><i>1</i>출구</span>
+              <span class="simstep" data-step="2"><i>2</i>횡단보도</span>
+              <span class="simstep" data-step="3"><i>3</i>약국 도착</span>
+            </div>
+            <p class="simtext" id="simText">금촌역 1번 출구에서 166m, 도보 약 2분 거리입니다.</p>
+          </div>
+          <button type="button" class="stage-play" id="simBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4" r="1.8"/><path d="M10 21l2.2-6.2L9.4 12l.8-4.6 3.1 1.5 2 3.3"/><path d="M9.4 12L6 13.6"/><path d="M12.2 14.8L16 18.4l.4 2.6"/></svg>
+            <span class="simbtn-label">도보 2분 입체 길안내 시작</span>
+          </button>
+        </div>
+      </div>
+
+      <p class="stage-note">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#9BAAA2" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+        위치를 이해하기 쉽도록 만든 3D 약도 시안입니다. 실제 축척과 다를 수 있습니다.
+      </p>
+
+      <div class="quickbar">
+        <div class="quick-info">
           <span class="addrbox">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0E4D3A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.6"/></svg>
             경기도 파주시 중앙로 325 1층
           </span>
           <a class="callbig" href="tel:031-944-5076">031-944-5076</a>
         </div>
-      </div>
-
-      <div>
-        <div class="mapwrap"><div class="map">
-          <div class="blk b1"></div>
-          <div class="blk b2"></div>
-          <div class="blk b3"></div>
-          <div class="blk b4"></div>
-          <div class="rd-h"></div>
-          <div class="rd-name">중앙로</div>
-          <div class="station">
-            <span class="si">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="14" rx="3"/><path d="M6 11h12M9 21l2-4M15 21l-2-4"/></svg>
-            </span>
-            <div><b>금촌역 1번 출구</b><span>경의중앙선</span></div>
-          </div>
-          <div class="path"></div>
-          <div class="dist">166m / 도보 4분</div>
-          <div class="pin"><div class="head"><i></i></div></div>
-          <div class="pinlbl"><b>금촌녹십자약국</b><span>중앙로 325, 1층</span></div>
+        <div class="quick-acts">
+          <a class="btn btn-ghost" href="https://map.naver.com/p/search/%EA%B8%88%EC%B4%8C%EB%85%B9%EC%8B%AD%EC%9E%90%EC%95%BD%EA%B5%AD" target="_blank" rel="noopener">네이버 지도</a>
+          <a class="btn btn-ghost" href="https://map.kakao.com/?q=%EA%B8%88%EC%B4%8C%EB%85%B9%EC%8B%AD%EC%9E%90%EC%95%BD%EA%B5%AD" target="_blank" rel="noopener">카카오맵</a>
+          <button type="button" class="btn btn-ghost" id="copyAddr" data-addr="경기도 파주시 중앙로 325 1층">주소 복사</button>
         </div>
-        </div>
-        <div class="mapacts">
-          <a class="btn btn-ghost btn-sm" href="https://map.naver.com/p/search/%EA%B8%88%EC%B4%8C%EB%85%B9%EC%8B%AD%EC%9E%90%EC%95%BD%EA%B5%AD" target="_blank" rel="noopener">네이버 지도로 보기</a>
-          <a class="btn btn-ghost btn-sm" href="https://map.kakao.com/?q=%EA%B8%88%EC%B4%8C%EB%85%B9%EC%8B%AD%EC%9E%90%EC%95%BD%EA%B5%AD" target="_blank" rel="noopener">카카오맵으로 보기</a>
-        </div>
-        <div class="mapcap">위치 이해를 돕기 위한 약도 시안입니다.</div>
       </div>
     </div>
   </section>
@@ -419,25 +425,41 @@
   </footer>
 
 </div>
-
 <script>
 (function () {
   'use strict';
-  var wrap = document.querySelector('.mapwrap');
-  var map = document.querySelector('.mapwrap .map');
-  if (!wrap || !map) { return; }
-  var W = 428, H = 352;
-  function fit() {
-    var w = wrap.clientWidth || wrap.parentNode.clientWidth;
-    if (!w) { return; }
-    var s = Math.min(1, w / W);
-    map.style.transform = s === 1 ? 'none' : 'scale(' + s + ')';
-    wrap.style.height = Math.round(H * s) + 'px';
+  var btn = document.getElementById('copyAddr');
+  if (!btn) { return; }
+  var addr = btn.getAttribute('data-addr') || '';
+  var timer = null;
+  function done() {
+    btn.classList.add('is-copied');
+    btn.textContent = '주소 복사됨';
+    if (timer) { clearTimeout(timer); }
+    timer = setTimeout(function () {
+      btn.classList.remove('is-copied');
+      btn.textContent = '주소 복사';
+    }, 2000);
   }
-  fit();
-  window.addEventListener('resize', fit);
-  window.addEventListener('orientationchange', fit);
-  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(fit); }
+  function fallback() {
+    var ta = document.createElement('textarea');
+    ta.value = addr;
+    ta.setAttribute('readonly', 'readonly');
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    ta.style.top = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) { /* 무시 */ }
+    document.body.removeChild(ta);
+  }
+  btn.addEventListener('click', function () {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(addr).then(done, fallback);
+    } else {
+      fallback();
+    }
+  });
 })();
 </script>
 </body>

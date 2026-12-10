@@ -1,0 +1,227 @@
+/* 금촌녹십자약국 3D 오시는 길 무대
+   location.html 전용 컴포넌트 스타일 */
+
+.stage{
+  position:relative;margin-top:30px;
+  height:clamp(430px,45vw,585px);
+  border-radius:26px;overflow:hidden;
+  background:#F1F7F3;
+  border:1px solid #DAE6E0;
+  box-shadow:0 30px 66px rgba(16,44,34,.15),inset 0 1px 0 rgba(255,255,255,.9);
+  touch-action:none;cursor:grab;
+  -webkit-user-select:none;user-select:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.stage.is-dragging{cursor:grabbing}
+.stage-nojs{
+  position:absolute;left:16px;right:16px;top:50%;transform:translateY(-50%);z-index:7;
+  background:#fff;border:1px solid #DCE7E1;border-radius:14px;padding:16px 18px;
+  font-size:12.5px;line-height:1.7;color:#4E5B55;text-align:center;
+}
+.stage-canvas{position:absolute;left:0;top:0;display:block;width:100%;height:100%}
+.stage:before{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  box-shadow:inset 0 0 90px rgba(16,44,34,.07),inset 0 -30px 60px rgba(238,245,241,.5);
+}
+
+/* ---------- 상단 HUD ---------- */
+.stage-top{
+  position:absolute;left:15px;right:15px;top:13px;z-index:4;
+  display:flex;align-items:center;gap:8px;pointer-events:none;
+}
+.stage-badge{
+  display:inline-flex;align-items:center;gap:7px;
+  background:rgba(255,255,255,.92);border:1px solid rgba(255,255,255,.95);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border-radius:100px;padding:7px 12px;font-size:11.5px;font-weight:700;color:#0E4D3A;
+  box-shadow:0 8px 20px rgba(16,44,34,.12);letter-spacing:-.01em;white-space:nowrap;
+}
+.stage-badge i{width:6px;height:6px;border-radius:50%;background:#7FD3AE;box-shadow:0 0 0 3px rgba(127,211,174,.22);flex:none}
+.stage-badge em{
+  font-style:normal;font-size:10px;font-weight:700;color:#4E7A66;
+  background:#EAF3EE;border-radius:100px;padding:2px 7px;margin-left:1px;
+}
+.stage-hint{
+  margin-left:auto;font-size:10.5px;font-weight:600;color:#5F7A6E;letter-spacing:-.01em;
+  background:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.9);
+  border-radius:100px;padding:7px 12px;white-space:nowrap;
+  transition:opacity .45s ease,transform .45s ease;
+}
+.stage-hint.is-off{opacity:0;transform:translateY(-5px)}
+.stage-reset{
+  pointer-events:auto;display:inline-flex;align-items:center;gap:6px;
+  background:rgba(255,255,255,.92);border:1px solid rgba(255,255,255,.95);
+  border-radius:100px;padding:7px 12px;font-family:inherit;font-size:10.5px;font-weight:700;
+  color:#3F4C46;letter-spacing:-.01em;cursor:pointer;white-space:nowrap;
+  box-shadow:0 8px 20px rgba(16,44,34,.12);transition:background .2s,box-shadow .2s;
+}
+.stage-reset:hover{background:#fff;box-shadow:0 10px 24px rgba(16,44,34,.18)}
+.stage-reset:focus-visible{outline:2px solid #7FD3AE;outline-offset:2px}
+.stage-reset svg{flex:none}
+
+/* ---------- 핀 ---------- */
+.pins{position:absolute;inset:0;z-index:3;pointer-events:none}
+.locpin{
+  position:absolute;left:0;top:0;background:none;border:0;padding:0;
+  font-family:inherit;cursor:pointer;pointer-events:auto;will-change:transform;
+  -webkit-tap-highlight-color:transparent;
+}
+.locpin-body{
+  position:relative;display:inline-flex;align-items:center;gap:7px;
+  transform:translate(-50%,-100%);
+  background:rgba(255,255,255,.95);
+  border:1px solid rgba(255,255,255,.95);
+  border-radius:100px;padding:4px 12px 4px 4px;
+  box-shadow:0 10px 22px rgba(16,44,34,.18);
+  font-size:11px;font-weight:700;color:#22322B;white-space:nowrap;letter-spacing:-.012em;
+  transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+}
+.locpin-body:after{
+  content:"";position:absolute;left:50%;bottom:-4px;
+  width:9px;height:9px;margin-left:-4.5px;
+  background:inherit;border-radius:1px;transform:rotate(45deg);
+}
+.locpin-body i{
+  width:21px;height:21px;border-radius:50%;flex:none;
+  display:flex;align-items:center;justify-content:center;
+  font-style:normal;font-size:10px;font-weight:700;color:#fff;background:#0E4D3A;
+}
+.locpin-body b{font-weight:700;position:relative;z-index:1}
+.locpin:hover .locpin-body,.locpin.is-active .locpin-body{
+  transform:translate(-50%,calc(-100% - 3px));
+  box-shadow:0 16px 30px rgba(16,44,34,.26);
+}
+.locpin:focus-visible{outline:none}
+.locpin:focus-visible .locpin-body{outline:2px solid #7FD3AE;outline-offset:3px}
+
+.locpin[data-compact] .locpin-body{padding:4px}
+.locpin[data-compact] .locpin-body b{display:none}
+.locpin[data-compact] .locpin-body i{width:24px;height:24px;font-size:10.5px}
+.locpin[data-pin="station"] .locpin-body i{background:#2F6FB0}
+.locpin[data-pin="baskin"] .locpin-body i{background:#DE96A6;color:#5C2C3A}
+.locpin[data-pin="pharm"] .locpin-body{
+  background:#0E4D3A;border-color:#0E4D3A;color:#fff;
+  box-shadow:0 12px 26px rgba(10,58,44,.34);
+}
+.locpin[data-pin="pharm"] .locpin-body i{background:#7FD3AE;color:#0E4D3A}
+.locpin[data-pin="pharm"] .locpin-body:after{background:#0E4D3A;border-color:#0E4D3A}
+
+/* ---------- 말풍선 ---------- */
+.bubble{
+  position:absolute;left:0;top:0;z-index:6;
+  width:min(312px,calc(100% - 24px));
+  background:#fff;border:1px solid #DCE7E1;border-radius:16px;
+  padding:13px 15px 14px;
+  box-shadow:0 22px 46px rgba(16,44,34,.22);
+  opacity:0;visibility:hidden;transform:translateY(7px) scale(.985);
+  transform-origin:50% 100%;
+  transition:opacity .18s ease,transform .18s ease,visibility .18s;
+  pointer-events:none;
+}
+.bubble.show{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+.bubble:after{
+  content:"";position:absolute;left:var(--ax,50%);bottom:-5px;
+  width:11px;height:11px;background:#fff;border-radius:1px;
+  transform:translateX(-50%) rotate(45deg);
+  box-shadow:2px 2px 7px rgba(16,44,34,.10);
+}
+.bubble.below{transform-origin:50% 0}
+.bubble.side:after{display:none}
+.bubble.sheet{left:10px;right:10px;width:auto;transform-origin:50% 100%}
+.bubble.sheet:after{display:none}
+.bubble-x{
+  position:absolute;right:9px;top:9px;width:24px;height:24px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:#F2F6F4;border:1px solid #E4EBE7;cursor:pointer;padding:0;
+}
+.bubble-x:hover{background:#E8F1EC}
+.stage.bubble-open .stage-bottom{opacity:0;transform:translateY(10px);pointer-events:none}
+.stage-bottom{transition:opacity .22s ease,transform .22s ease}
+.bubble.side{box-shadow:0 18px 40px rgba(16,44,34,.2)}
+.bubble.below:after{bottom:auto;top:-5px}
+.bubble-tag{
+  display:inline-block;font-size:9.5px;font-weight:700;color:#0E4D3A;
+  background:#E8F3ED;border-radius:100px;padding:3px 8px;letter-spacing:.02em;
+}
+.bubble-title{display:block;margin-top:7px;font-size:14px;font-weight:700;color:#16211C;letter-spacing:-.022em;line-height:1.4}
+.bubble-desc{margin-top:6px;font-size:11.5px;line-height:1.62;color:#5C6B64;letter-spacing:-.012em}
+
+/* ---------- 하단 컨트롤 ---------- */
+.stage-bottom{
+  position:absolute;left:0;right:0;bottom:0;z-index:5;
+  display:flex;align-items:flex-end;justify-content:space-between;gap:16px;
+  padding:26px 16px 15px;
+  background:linear-gradient(to top,rgba(246,251,248,.97) 0%,rgba(246,251,248,.9) 42%,rgba(246,251,248,0) 100%);
+  pointer-events:none;
+}
+.stage-bottom > *{pointer-events:auto}
+.simcol{flex:1;min-width:0;display:flex;flex-direction:column;gap:9px}
+.simsteps{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.simstep{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:10.5px;font-weight:700;color:#8A978F;letter-spacing:-.01em;
+  background:rgba(255,255,255,.9);border:1px solid #E4EBE7;border-radius:100px;
+  padding:4px 10px 4px 4px;white-space:nowrap;
+  transition:background .25s,color .25s,border-color .25s,box-shadow .25s;
+}
+.simstep i{
+  width:18px;height:18px;border-radius:50%;background:#EDF3EF;color:#8A978F;
+  font-style:normal;font-size:9.5px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;flex:none;
+  transition:background .25s,color .25s;
+}
+.simstep.on{background:#0E4D3A;border-color:#0E4D3A;color:#fff;box-shadow:0 8px 18px rgba(14,77,58,.22)}
+.simstep.on i{background:#7FD3AE;color:#0E4D3A}
+.simstep.done{background:#EAF4EF;border-color:#CFE3D8;color:#2C7A5D}
+.simstep.done i{background:#7FD3AE;color:#0E4D3A}
+.simtext{
+  font-size:11.5px;line-height:1.55;color:#4E5B55;letter-spacing:-.012em;
+  min-height:18px;transition:color .25s;
+}
+.simtext.is-live{color:#0E4D3A;font-weight:600}
+.stage-play{
+  flex:none;height:50px;padding:0 22px;border-radius:13px;
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  background:var(--green);color:#fff;border:0;font-family:inherit;
+  font-size:13.5px;font-weight:700;letter-spacing:-.014em;cursor:pointer;
+  box-shadow:0 14px 28px rgba(14,77,58,.26);
+  transition:transform .18s ease,box-shadow .18s ease,background .18s;
+}
+.stage-play:hover{transform:translateY(-1px);box-shadow:0 18px 32px rgba(14,77,58,.3)}
+.stage-play:active{transform:translateY(0)}
+.stage-play:focus-visible{outline:2px solid #7FD3AE;outline-offset:3px}
+.stage-play svg{flex:none}
+.stage-play.is-playing{background:#2C7A5D}
+
+/* ---------- 반응형 ---------- */
+@media (max-width:900px){
+  .stage{height:clamp(420px,58vw,520px);margin-top:24px;border-radius:22px}
+}
+@media (max-width:640px){
+  .stage{height:min(64vh,450px);border-radius:20px;margin-top:20px}
+  .stage-top{left:11px;right:11px;top:10px;gap:6px}
+  .stage-badge{font-size:10.5px;padding:6px 10px;gap:6px}
+  .stage-badge em{font-size:9.5px;padding:2px 6px}
+  .stage-hint{font-size:9.5px;padding:6px 9px}
+  .stage-hint span{display:none}
+  .stage-reset{font-size:9.5px;padding:6px 10px}
+  .stage-bottom{flex-direction:column;align-items:stretch;gap:9px;padding:22px 12px 12px}
+  .simcol{gap:7px}
+  .simsteps{justify-content:flex-start;gap:5px}
+  .simstep{font-size:9.5px;padding:3px 8px 3px 3px;gap:4px}
+  .simstep i{width:16px;height:16px;font-size:8.5px}
+  .simtext{display:none;font-size:10.5px}
+  .simtext.is-live{display:block}
+  .stage-play{width:100%;height:48px;font-size:13px}
+  .locpin-body{font-size:10px;padding:2px 8px 2px 2px;gap:5px}
+  .locpin-body i{width:24px;height:24px;font-size:10px}
+  .locpin-body:after{width:7px;height:7px;margin-left:-3.5px;bottom:-3px}
+  .locpin-body b{display:none}
+  .locpin.is-active .locpin-body b{display:inline}
+  .bubble{width:min(280px,calc(100% - 20px));padding:11px 13px 12px}
+  .bubble-title{font-size:13px}
+  .bubble-desc{font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){
+  .stage-hint,.locpin-body,.bubble{transition:none}
+}
