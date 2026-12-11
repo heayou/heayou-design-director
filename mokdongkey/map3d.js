@@ -26,20 +26,26 @@
      1. 무대 좌표와 카메라
      x = 동쪽, y = 북쪽, z = 높이 (단위 m, 이해를 돕기 위한 축약)
      ============================================================ */
-  var BASE_YAW = 0.32;
+  /* 실제 배치: 구래역 4번 출구는 김포센트럴프라자의 북동쪽,
+     김포한강9로는 남북으로 지나고, 길 건너 남쪽은 나비마을 아파트촌입니다. */
+  var BASE_YAW = -0.62;
   var BASE_PITCH = 0.60;
   var baseYaw = BASE_YAW, basePitch = BASE_PITCH;
   var PITCH_MIN = 0.34;
   var PITCH_MAX = 1.10;
   var YAW_RANGE = 0.58;
 
-  /* 구래역 4번 출구 -> 보도 -> 횡단보도 -> 북측 보도 -> 건물 (346m) */
+  /* 구래역 4번 출구(북동) -> 김포한강9로 동측 보도 -> 횡단보도 -> 건물 (346m) */
   var ROUTE = [
-    [-96, -13], [-96, -10.5], [-50, -10.5], [-50, 10.5], [58, 10.5], [58, 14]
+    [46, 23], [46, -8], [24, -8], [24, -2]
   ];
   var TOTAL = 346;
 
-  var FIT = { x0: -176, x1: 158, y0: -52, y1: 56, z1: 36 };
+  /* 화면 비율에 따라 보여줄 범위를 따로 잡는다. 넓은 화면은 주변 시가지까지, 세로 화면은 핵심만 */
+  var FIT_WIDE = { x0: -248, x1: 206, y0: -104, y1: 96, z1: 46 };
+  var FIT_MID = { x0: -160, x1: 132, y0: -92, y1: 86, z1: 48 };
+  var FIT_TALL = { x0: -110, x1: 96, y0: -88, y1: 84, z1: 48 };
+  var FIT = FIT_TALL;
   var GROUND = { x0: -320, x1: 380, y0: -300, y1: 300 };
 
   var cam = { yaw: BASE_YAW, pitch: BASE_PITCH, zoom: 1, fx: 0, fy: 0, cx: 0, cy: 0, s: 4 };
@@ -75,12 +81,12 @@
      2. 색
      ============================================================ */
   var C = {
-    ground: '#EDF0F6',
-    block: '#F8FAFD',
-    block2: '#F2F5FA',
-    road: '#2E394D',
-    roadLine: '#8C9AB0',
-    walk: '#DFE5EF',
+    ground: '#D3DBE6',
+    block: '#E9EEF6',
+    block2: '#E2E8F2',
+    road: '#2B3547',
+    roadLine: '#8FA0B8',
+    walk: '#C9D3E1',
     plaza: '#E8EDF5',
     tower: '#FFFFFF',
     towerSide: '#F3F6FB',
@@ -94,7 +100,9 @@
     treeDark: '#78904F',
     station: '#E6ECF4',
     stationRoof: '#B9C5D6',
-    pink: '#EFD9DE'
+    pink: '#EFD9DE',
+    bank: '#0C46C4',
+    bank2: '#0A379E'
   };
 
   var N_TOP = [0, 0, 1], N_S = [0, -1, 0], N_N = [0, 1, 0], N_W = [-1, 0, 0], N_E = [1, 0, 0];
@@ -112,6 +120,7 @@
      3. 장면 구성
      ============================================================ */
   var flats = [];
+  var tags = [];
   var shadows = [];
   var units = [];
   var walkUnits = [];
@@ -182,36 +191,58 @@
     shadow(x0, y0, x1, y1, 2.0, -1.8);
     return u;
   }
+  /* 화면 고정 이름표 (지도 앱처럼 항상 읽히는 라벨) */
+  function tag(x, y, z, text, o) { tags.push({ x: x, y: y, z: z, t: text, o: o || {} }); }
   function tree(x, y, z, r) {
     var u = unit(x, y, z * 0.55);
     box(x - 0.26, y - 0.26, x + 0.26, y + 0.26, 0, z * 0.62, '#A6967B');
     u.circles.push({ x: x, y: y, z: z, r: r });
   }
-  function wallLabel(x, y, z, text, size, color, align) {
-    wallLabels.push({ x: x, y: y, z: z, t: text, size: size, color: color, align: align || 'center' });
+  function wallLabel(x, y, z, text, size, color, align, axis) {
+    wallLabels.push({ x: x, y: y, z: z, t: text, size: size, color: color, align: align || 'center', axis: axis || 'x' });
+  }
+  /* 아파트 동: 세로 발코니 띠와 계단실 띠를 넣어 아파트 실루엣을 만든다 */
+  function aptSlab(x0, y0, x1, y1, h, color, seed) {
+    var u = unit((x0 + x1) / 2, (y0 + y1) / 2, h * 0.5);
+    box(x0, y0, x1, y1, 0, h, color, { top: 1.03, south: 1.0, west: 0.9, east: 0.95 });
+    var span = x1 - x0, n = Math.max(3, Math.round(span / 2.6));
+    for (var i = 0; i < n; i++) {
+      var bx = x0 + 0.6 + (span - 1.2) * (i / n);
+      face([[bx, y0 - 0.07, 1.4], [bx + 0.7, y0 - 0.07, 1.4], [bx + 0.7, y0 - 0.07, h - 1.4], [bx, y0 - 0.07, h - 1.4]],
+        ((seed + i) % 3 === 0) ? '#C7D4E6' : '#D3DEEC', N_S);
+    }
+    face([[x0 + span * 0.45, y0 - 0.09, 0.4], [x0 + span * 0.55, y0 - 0.09, 0.4], [x0 + span * 0.55, y0 - 0.09, h], [x0 + span * 0.45, y0 - 0.09, h]],
+      '#BFCBDE', N_S);
+    box(x0 + 1.2, y0 + 1.2, x0 + 3.6, y0 + 3.4, h, h + 1.6, '#D8E0EC', { top: 1.04 });
+    shadow(x0, y0, x1, y1, 2.4, -2.2);
+    return u;
   }
 
   function buildScene() {
     /* ---------- 바닥 ---------- */
     rect(GROUND.x0, GROUND.y0, GROUND.x1, GROUND.y1, 0, C.ground);
-    rect(GROUND.x0, 13, GROUND.x1, GROUND.y1, 0.01, C.block);
-    rect(GROUND.x0, GROUND.y0, GROUND.x1, -13, 0.01, C.block);
+    rect(GROUND.x0, -140, GROUND.x1, -34, 0.01, C.block);
+    rect(GROUND.x0, -24, GROUND.x1, GROUND.y1, 0.01, C.block);
 
-    /* ---------- 도로 ---------- */
-    rect(GROUND.x0, -8, GROUND.x1, 8, 0.03, C.road);          /* 김포한강9로 */
-    rect(-58, GROUND.y0, -44, 8, 0.04, C.road);              /* 구래역 앞 샛길 */
+    /* ---------- 도로: 김포한강9로(남북) / 김포한강8로(동서) ---------- */
+    rect(28, GROUND.y0, 40, GROUND.y1, 0.03, C.road);
+    rect(GROUND.x0, -34, GROUND.x1, -24, 0.035, C.road);
 
     /* 차선 */
-    for (var lx = GROUND.x0 + 4; lx < GROUND.x1 - 6; lx += 8) {
-      if (lx > -62 && lx < -40) { continue; }
-      rect(lx, -0.24, lx + 4.0, 0.24, 0.05, C.roadLine, { alpha: 0.5 });
+    for (var ly = GROUND.y0 + 8; ly < GROUND.y1; ly += 9) {
+      if (ly > -50 && ly < -10) { continue; }
+      rect(33.82, ly, 34.18, ly + 4.6, 0.05, C.roadLine, { alpha: 0.34 });
     }
-    for (var ly = -16; ly > -120; ly -= 8) { rect(-51.2, ly, -50.8, ly + 4, 0.05, C.roadLine, { alpha: 0.45 }); }
+    for (var lx = GROUND.x0 + 8; lx < GROUND.x1; lx += 9) {
+      if (lx > 16 && lx < 54) { continue; }
+      rect(lx, -29.2, lx + 4.6, -28.8, 0.05, C.roadLine, { alpha: 0.34 });
+    }
 
-    /* 횡단보도: 김포한강9로 (남북 보행) */
-    for (var cy0 = -7.2; cy0 < 7.4; cy0 += 1.7) { rect(-54.4, cy0, -50.4, cy0 + 0.8, 0.06, '#F4F7FB', { alpha: 0.94 }); }
-    /* 횡단보도: 사거리 동측 */
-    for (var cx0 = -57.2; cx0 < -44.8; cx0 += 1.7) { rect(cx0, -11.4, cx0 + 0.8, -8.4, 0.06, '#F4F7FB', { alpha: 0.9 }); }
+    /* 횡단보도: 동측 보도에서 서측 건물로 */
+    for (var cwx = 28.7; cwx < 39.4; cwx += 1.7) {
+      rect(cwx, -12.6, cwx + 0.85, -4.6, 0.06, '#F7FAFF', { alpha: 0.95 });
+    }
+    rect(28.4, -16.2, 39.6, -15.5, 0.06, '#F7FAFF', { alpha: 0.7 });
 
     /* ---------- 보도 ---------- */
     function walkway(x0, y0, x1, y1) {
@@ -219,148 +250,219 @@
       box(x0, y0, x1, y1, 0, 0.16, C.walk, { top: 1, south: 0.9, west: 0.8 });
       return u;
     }
-    walkway(GROUND.x0, -12.4, -58, -8);
-    walkway(-44, -12.4, GROUND.x1, -8);
-    walkway(GROUND.x0, 8, -58, 12.4);
-    walkway(-44, 8, GROUND.x1, 12.4);
-    walkway(-61, GROUND.y0, -57, -13);
-    walkway(-45, GROUND.y0, -41, -13);
+    walkway(22, -24, 28, 90);
+    walkway(40, -24, 46, 90);
+    walkway(22, GROUND.y0, 28, -24);
+    walkway(40, GROUND.y0, 46, -24);
+    walkway(GROUND.x0, -24, 22, -18);
+    walkway(46, -24, GROUND.x1, -18);
+    walkway(GROUND.x0, -40, 22, -34);
+    walkway(46, -40, GROUND.x1, -34);
 
-    /* 역 앞 광장 */
-    rect(-152, -46, -62, -13, 0.025, C.plaza);
-
-    /* ---------- 구래역 (고가역) ---------- */
-    var st = unit(-134, -34, 7);
-    /* 승강장 데크 */
-    box(-170, -47, -100, -24, 7.4, 9.2, '#DEE6F0', { top: 1.02 });
-    /* 하부 기둥 */
-    for (var cxs = -167; cxs < -103; cxs += 11) {
-      box(cxs, -40, cxs + 1.7, -38.3, 0, 7.4, '#C7D2E0', { top: 1.02 });
-      box(cxs, -31, cxs + 1.7, -29.3, 0, 7.4, '#C7D2E0', { top: 1.02 });
-    }
-    /* 캐노피 (승강장 절반만 덮는다) */
-    box(-170, -48, -134, -23, 11.6, 12.4, C.stationRoof, { top: 1.06 });
-    for (var cxp = -168; cxp < -132; cxp += 9) {
-      box(cxp, -47, cxp + 0.9, -46.1, 9.2, 11.6, '#B3C0D2');
-      box(cxp, -24, cxp + 0.9, -23.1, 9.2, 11.6, '#B3C0D2');
-    }
-    /* 승강장 위 유리 대합실 */
-    box(-164, -45, -110, -28, 9.2, 11.4, '#D7E7F6', { top: 1.01, south: 1.0, west: 0.94 });
-    for (var gx = -162; gx < -110; gx += 8) {
-      box(gx, -28.4, gx + 0.8, -27.8, 9.2, 11.4, '#9FB8D2', { top: 1.02, south: 1.0 });
-    }
-    box(-164, -28.5, -110, -27.8, 11.4, 12.0, '#B9C5D6', { top: 1.06 });
-    /* 남측 유리면 */
-    box(-168, -24.6, -102, -23.8, 7.4, 9.2, '#CFE0F2', { top: 1.02, south: 0.96 });
-    /* 사인 밴드 */
-    box(-166, -24.2, -104, -23.4, 9.4, 10.9, C.navy, { top: 1.08 });
-    wallLabel(-135, -23.55, 10.15, '구래역', 1.25, '#EAF2FF', 'center');
-    /* 역명 피라미드 표지판 */
-    box(-124, -40, -110, -38.2, 12.0, 15.6, C.navy, { top: 1.05, south: 1.02 });
-    wallLabel(-117, -38.0, 13.8, '구래역', 1.5, '#EAF2FF', 'center');
-
-    /* 4번 출구 */
-    var ex = unit(-96, -18, 3);
-    box(-104, -23, -90, -13, 0, 5.6, '#F2F6FC');
-    box(-104.6, -23.6, -89.4, -12.4, 5.6, 6.5, C.navy, { top: 1.08 });
-    /* 유리면 */
-    face([[-103.4, -12.94, 0.2], [-90.6, -12.94, 0.2], [-90.6, -12.94, 4.9], [-103.4, -12.94, 4.9]], '#C6DCF0', N_S);
-    face([[-103.4, -12.92, 0.2], [-97.6, -12.92, 0.2], [-97.6, -12.92, 4.9], [-103.4, -12.92, 4.9]], '#B4D2EB', N_S);
-    /* 안내판 */
-    box(-101.4, -13.0, -92.6, -12.55, 5.05, 5.55, '#FFFFFF', { top: 1.02 });
-    wallLabel(-97, -13.12, 5.3, '4', 1.25, C.navy, 'center');
-    /* 출구 계단 */
-    box(-104, -13.2, -90, -12.2, 0, 0.5, '#D9E2EE', { top: 1.02 });
-    shadow(-104, -23, -90, -13, 1.8, -1.6);
-
-    /* ---------- 북측 상가 ---------- */
-    building(-36, 14, -6, 40, 10.5, '#E9EEF6', { seed: 4 });
-    building(-2, 14, 30, 42, 8.2, '#F2F4F8', { seed: 2 });
-    building(34, 14, 54, 38, 13.2, '#E4EAF3', { seed: 6 });
-    building(96, 14, 128, 42, 8.4, '#F6F7FA', { seed: 3, win: '#FFFFFF' });
-    building(132, 14, 152, 40, 11.8, '#E8EDF5', { seed: 5 });
-    /* 다이소 1층 스토어프론트 */
-    box(96.1, 13.5, 127.9, 14.08, 0, 4.4, C.daiso, { top: 1.04, south: 0.98 });
-    box(96.1, 13.42, 127.9, 14.06, 4.4, 5.9, '#FFFFFF', { top: 1.02 });
-    box(96.1, 13.34, 127.9, 14.02, 5.9, 7.0, C.daiso, { top: 1.08, south: 1.02 });
-    wallLabel(112, 13.28, 6.45, '다이소', 1.15, '#FFF6F2', 'center');
-    /* 주변 블록 */
-    building(-74, 14, -44, 24, 7.2, '#EEF2F8', { windows: false });
-
-    /* ---------- 남측 ---------- */
-    building(-40, -46, -4, -16, 8.6, '#EFF3F9', { seed: 3 });
-    building(2, -44, 40, -16, 11.2, '#E9EEF6', { seed: 5 });
-    building(48, -46, 76, -16, 7.4, '#F3F6FA', { seed: 4 });
-    building(88, -44, 118, -16, 9.6, C.pink, { seed: 2 });
-    building(124, -46, 152, -16, 6.9, '#EDF1F7', { seed: 4 });
+    /* ---------- 다이소 (센트럴프라자 바로 옆) ---------- */
+    var ds = unit(-41, -5, 4.4);
+    box(-60, -18, -22, 8, 0, 9.4, '#E9EEF6', { top: 1.02, south: 0.99, west: 0.86, east: 0.92 });
+    box(-60.1, -18.12, -21.9, -17.94, 0, 3.2, '#E2683C', { top: 1.04, south: 1.0 });
+    box(-60.1, -18.18, -21.9, -17.9, 3.2, 4.7, '#FFFFFF', { top: 1.04, south: 1.0 });
+    facadeWindows(-58, -24, -18.06, 5.4, 8.6, 6, 1, '#D2DCEA', 2);
+    shadow(-60, -18, -22, 8, 2.2, -2.0);
 
     /* ---------- 김포센트럴프라자 ---------- */
-    var tw = unit(75, 31, 16.5);
     var H9 = 33;
-    box(58, 14, 92, 48, 0, H9, C.tower, { top: 1, south: 0.97, west: 0.9 });
-    /* 1층 은행 */
-    face([[58.2, 13.94, 0], [91.8, 13.94, 0], [91.8, 13.94, 4.1], [58.2, 13.94, 4.1]], C.navy, N_S);
-    face([[60, 13.9, 1.0], [72, 13.9, 1.0], [72, 13.9, 3.4], [60, 13.9, 3.4]], C.glass, N_S);
-    face([[78, 13.9, 1.0], [90, 13.9, 1.0], [90, 13.9, 3.4], [78, 13.9, 3.4]], C.glass, N_S);
-    face([[72.4, 13.86, 0.05], [77.6, 13.86, 0.05], [77.6, 13.86, 3.3], [72.4, 13.86, 3.3]], '#D7E6F6', N_S);
-    /* 은행 표시 블록 */
-    box(62, 13.5, 70, 14.05, 2.6, 3.9, '#1B3766', { top: 1.12 });
-    /* 층 띠 */
-    box(58.2, 13.8, 91.8, 14.02, 4.15, 4.6, '#DCE3EE', { top: 1.02 });
-    /* 6F 공드림 띠 (돌출) */
-    var f6z = H9 / 9 * 5 + 0.2;
-    box(58.0, 13.55, 92.0, 14.05, f6z, f6z + 1.7, C.lime, { top: 1.06, south: 1.04 });
-    /* 9F 목동키 띠 (돌출) */
-    box(58.0, 13.55, 92.0, 14.05, H9 / 9 * 8, H9, C.navy, { top: 1.06, south: 1.02 });
+    var tw = unit(0, -2, H9 * 0.5);
+    box(-22, -18, 22, 14, 0, H9, C.tower, { top: 1, south: 0.99, west: 0.86, east: 0.93 });
+
+    /* 1F 신한은행: 남측(나비마을 방향) */
+    box(-21.92, -18.1, 21.92, -17.94, 0, 4.6, '#EAF1FA', { top: 1.02, south: 1.0 });
+    face([[-20.4, -18.16, 0.4], [1.0, -18.16, 0.4], [1.0, -18.16, 3.0], [-20.4, -18.16, 3.0]], '#A9C9EC', N_S);
+    face([[3.6, -18.16, 0.4], [20.6, -18.16, 0.4], [20.6, -18.16, 3.0], [3.6, -18.16, 3.0]], '#A9C9EC', N_S);
+    box(-21.92, -18.22, 21.92, -17.9, 3.0, 4.6, C.bank, { top: 1.05, south: 1.0 });
+    box(-21.92, -18.2, 21.92, -17.96, 0, 0.5, C.bank2, { top: 1.03, south: 1.0 });
+
+    /* 1F 신한은행: 동측(김포한강9로 방면) */
+    box(21.94, -17.9, 22.1, 13.92, 0, 4.6, '#EAF1FA', { top: 1.02, east: 1.0 });
+    face([[22.16, -16.4, 0.4], [22.16, -4.2, 0.4], [22.16, -4.2, 3.0], [22.16, -16.4, 3.0]], '#A9C9EC', N_E);
+    face([[22.16, -1.8, 0.4], [22.16, 12.4, 0.4], [22.16, 12.4, 3.0], [22.16, -1.8, 3.0]], '#A9C9EC', N_E);
+    box(21.9, -17.9, 22.14, 13.92, 3.0, 4.6, C.bank, { top: 1.05, east: 1.0 });
+
+    /* 층 띠와 창 */
+    box(-22.04, -18.06, 22.04, -17.94, 4.6, 5.1, '#CCD5E3', { south: 1.02 });
+    var f6 = H9 / 9 * 5 + 0.2;
+    box(-22.08, -18.2, 22.08, -17.94, f6, f6 + 1.9, C.lime, { top: 1.06, south: 1.04 });
+    var f9 = H9 / 9 * 8;
+    box(-22.08, -18.2, 22.08, -17.94, f9, f9 + 1.9, C.navy, { top: 1.06, south: 1.02 });
+    facadeWindows(-19, 19, -18.11, 5.5, f6 - 0.5, 8, 3, '#BCCDE3', 3);
+    facadeWindows(-19, 19, -18.11, f6 + 2.5, f9 - 0.5, 8, 3, '#BCCDE3', 5);
+
     /* 옥상 표지 */
-    box(60, 16, 74, 24, H9, H9 + 3.2, C.navy, { top: 1.05 });
-    wallLabel(67, 15.9, H9 + 1.6, '공드림', 1.5, '#D8FA7C', 'center');
-    /* 창 */
-    facadeWindows(60, 90, 13.9, 5.0, f6z, 6, 2, '#C9D8EA', 3);
-    facadeWindows(60, 90, 13.9, f6z + H9 / 9 + 0.3, H9 / 9 * 8 - 0.4, 6, 2, '#C9D8EA', 5);
-    /* 옥상 */
-    box(80, 30, 88, 40, H9, H9 + 1.0, '#DCE4EF');
-    shadow(58, 14, 92, 48, 2.6, -2.4);
+    box(-8, -12, 8, 0, H9, H9 + 3.6, C.navy, { top: 1.05, south: 1.02 });
+    wallLabel(0, -12.12, H9 + 1.8, '공드림', 2.0, '#D8FA7C', 'center');
+    box(13, 2, 20, 10, H9, H9 + 1.2, '#D2DBE8');
+    shadow(-22, -18, 22, 14, 2.6, -2.4);
+
+    /* ---------- 북측 상가 (건물 뒤, 역이 보이도록 낮게) ---------- */
+    building(-60, 14, -22, 34, 9.6, '#E6ECF5', { seed: 4 });
+    building(-16, 16, 22, 34, 8.4, '#DFE7F2', { seed: 5 });
+    box(-16.06, 15.72, 21.94, 15.94, 0, 3.4, '#CBD7E8', { top: 1.02, south: 1.0 });
+
+
+    /* ---------- 동측: 센트럴프라자2, 상가 ---------- */
+    building(46, -18, 70, 6, 20.5, '#EDF2F9', { seed: 6 });
+    box(46.04, -18.1, 69.96, -17.95, 0, 4.2, '#F2C94C', { top: 1.03, south: 1.0 });
+    building(48, 14, 72, 36, 13.5, '#E6ECF5', { seed: 2 });
+
+    /* ---------- 구래역 (김포골드라인 고가역) ---------- */
+    var st = unit(20, 54, 7);
+    /* 고가 선로 */
+    box(GROUND.x0, 52, GROUND.x1, 62, 6.8, 8.0, '#CBD6E5', { top: 1.03, south: 0.92 });
+    /* 승강장 */
+    box(14, 46, 86, 62, 8.0, 9.2, '#DCE4F0', { top: 1.02 });
+    /* 하부 기둥 (도로 위는 비운다) */
+    for (var cx1 = 16; cx1 < 84; cx1 += 11) {
+      if (cx1 > 22 && cx1 < 46) { continue; }
+      box(cx1, 48, cx1 + 1.7, 49.7, 0, 8.0, '#BCC9DA', { top: 1.02 });
+      box(cx1, 58.3, cx1 + 1.7, 60, 0, 8.0, '#BCC9DA', { top: 1.02 });
+    }
+    /* 대합실 */
+    box(20, 49, 64, 59, 9.2, 11.6, '#CFE0F2', { top: 1.01, south: 1.0 });
+    /* 지붕 */
+    box(18, 45.4, 68, 62.4, 11.6, 12.5, C.stationRoof, { top: 1.06 });
+    /* 역명 사인 */
+    box(20.4, 48.88, 63.6, 49.14, 9.5, 11.0, C.navy, { top: 1.06, south: 1.02 });
+
+    /* 4번 출구: 승강장으로 이어지는 계단실 */
+    box(44, 34, 56, 46.4, 0, 8.0, '#E0E8F3', { top: 1.03, south: 0.96, east: 0.9 });
+    var ex = unit(48, 29, 3);
+    box(42, 24, 54, 34, 0, 5.2, '#F2F7FC', { top: 1.02, south: 0.98 });
+    box(41.4, 23.4, 54.6, 34.6, 5.2, 6.2, C.navy, { top: 1.08 });
+    face([[42.6, 23.94, 0.2], [53.4, 23.94, 0.2], [53.4, 23.94, 4.7], [42.6, 23.94, 4.7]], '#BBD4EE', N_S);
+    box(44.4, 23.76, 51.6, 23.94, 4.75, 5.3, '#FFFFFF', { top: 1.02 });
+    wallLabel(48, 23.68, 5.0, '4', 1.5, C.navy, 'center');
+    box(42, 22.4, 54, 24, 0, 0.62, '#CFDAE8', { top: 1.02 });
+    shadow(42, 24, 54, 34, 1.8, -1.6);
+
+    /* ---------- 나비마을 아파트촌 (건너편 남측) ---------- */
+    building(-104, -50, -80, -42, 9.0, '#E4EAF4', { seed: 3 });
+    building(-74, -50, -50, -42, 8.4, '#E9EEF6', { seed: 5 });
+    building(-44, -50, -20, -42, 9.4, '#E1E8F2', { seed: 4 });
+    building(-14, -50, 6, -42, 8.8, '#E6ECF5', { seed: 2 });
+
+    aptSlab(-102, -86, -82, -64, 36, '#C6D2E4', 3);
+    aptSlab(-74, -88, -54, -64, 39, '#BFCADD', 5);
+    aptSlab(-46, -86, -26, -64, 37, '#CAD5E5', 2);
+    aptSlab(-16, -88, 4, -64, 40, '#C4D0E1', 4);
+
+    /* 단지 안 조경과 보행로 */
+    rect(-106, -62, 10, -42, 0.02, '#CFE2B9');
+    rect(-106, -52, 10, -50, 0.03, '#E4EEDA');
+    for (var px2 = -100; px2 < 8; px2 += 15) {
+      tree(px2, -56, 3.6, 1.5);
+    }
+
+    /* 동측 아파트 (구래역 방면) */
+    aptSlab(48, -80, 80, -60, 33, '#C2CEE0', 5);
+    building(48, -48, 76, -42, 8.6, '#E4EAF4', { seed: 4 });
 
     /* ---------- 가로수 ---------- */
-    [[-118, -11.2], [-82, -11.2], [-24, -11.2], [12, -11.2], [46, -11.2], [74, -11.2], [104, -11.2],
-      [-120, 11.2], [-86, 11.2], [-20, 11.2], [16, 11.2], [48, 11.2], [88, 11.2], [126, 11.2]]
-      .forEach(function (p, i) { tree(p[0], p[1], 4.2 + (i % 3) * 0.5, 1.7 + (i % 2) * 0.25); });
+    [[-96, -37.6], [-70, -37.6], [-44, -37.6], [-18, -37.6], [4, -37.6], [54, -37.6], [76, -37.6],
+      [25, 22], [25, 44], [43, 10], [43, -2]]
+      .forEach(function (p, i) { tree(p[0], p[1], 3.8 + (i % 3) * 0.45, 1.5 + (i % 2) * 0.25); });
 
     /* ---------- 신호등 ---------- */
-    [[-56, -12], [-42, 12]].forEach(function (p) {
-      var u = unit(p[0], p[1], 2.2);
-      box(p[0] - 0.2, p[1] - 0.2, p[0] + 0.2, p[1] + 0.2, 0, 4.6, '#B7C2D1');
-      box(p[0] - 1.6, p[1] - 0.4, p[0] - 0.2, p[1] + 0.4, 3.6, 4.6, '#2E394D');
-      u.circles.push({ x: p[0] - 1.2, y: p[1], z: 4.1, r: 0.35, c1: '#B8EA38', c2: '#8CBB1B' });
+    [[43.4, -22.6], [26.6, -42]].forEach(function (p) {
+      var u2 = unit(p[0], p[1], 2.2);
+      box(p[0] - 0.2, p[1] - 0.2, p[0] + 0.2, p[1] + 0.2, 0, 4.4, '#AEBACA');
+      box(p[0] - 0.4, p[1] - 1.5, p[0] + 0.4, p[1] - 0.2, 3.5, 4.4, '#2E394D');
+      u2.circles.push({ x: p[0], y: p[1] - 1.1, z: 4.0, r: 0.32, c1: '#B8EA38', c2: '#8CBB1B' });
     });
 
     /* ---------- 차량 ---------- */
-    var car1 = unit(-20, 4.2, 0.8);
-    movers.push({ u: car1, x: -20, y: 4.2, dir: 1, speed: 8.6, color: '#4C6E8E', len: 5.4, w: 2.3, h: 1.5 });
-    var car2 = unit(70, -4.2, 0.75);
-    movers.push({ u: car2, x: 70, y: -4.2, dir: -1, speed: 6.6, color: '#8C97A8', len: 5.0, w: 2.2, h: 1.45 });
-    var bus1 = unit(-60, 2.6, 1.6);
-    movers.push({ u: bus1, x: -60, y: 2.6, dir: 1, speed: 5.4, color: '#2F5E49', len: 10.6, w: 2.6, h: 3.0 });
+    var car1 = unit(37.2, 20, 0.8);
+    movers.push({ u: car1, axis: 'y', x: 37.2, y: 20, dir: 1, speed: 8.4, color: '#3E5C79', len: 5.2, w: 2.1, h: 1.5 });
+    var car2 = unit(30.8, -32, 0.8);
+    movers.push({ u: car2, axis: 'y', x: 30.8, y: -32, dir: -1, speed: 6.8, color: '#8B95A6', len: 4.9, w: 2.0, h: 1.45 });
+    var bus1 = unit(-64, -31.4, 1.6);
+    movers.push({ u: bus1, axis: 'x', x: -64, y: -31.4, dir: 1, speed: 5.6, color: '#2F5E49', len: 9.6, w: 2.5, h: 2.8 });
+
+    /* ---------- 주변 시가지: 큰길을 따라 이어지는 상가와 아파트 ---------- */
+    var shopT = ['#E0E7F1', '#D8E1ED', '#E4EAF3'];
+    /* 8로 북측 상가 (다이소에서 서쪽으로) */
+    [[-108, -18, -64, 2], [-144, -18, -112, 4], [-178, -18, -148, 2],
+      [-212, -18, -182, 4], [-248, -18, -216, 2]]
+      .forEach(function (b, i) {
+        building(b[0], b[1], b[2], b[3], 7.8 + (i % 3) * 2.2, shopT[i % 3], { windows: false, seed: i + 2 });
+      });
+    /* 그 뒤 오피스 블록 */
+    [[-108, 10, -64, 34, 15.5], [-144, 8, -112, 36, 19], [-178, 12, -148, 34, 13.6],
+      [-212, 8, -182, 36, 17], [-248, 10, -216, 34, 14.4]]
+      .forEach(function (b, i) {
+        building(b[0], b[1], b[2], b[3], b[4], shopT[(i + 1) % 3], { windows: false, seed: i + 5 });
+      });
+    /* 8로 남측: 나비마을 단지가 서쪽으로 이어짐 */
+    [[-248, -50, -214, -42, 14], [-208, -50, -176, -42, 13], [-170, -50, -140, -42, 15],
+      [-134, -50, -106, -42, 13]]
+      .forEach(function (b, i) {
+        building(b[0], b[1], b[2], b[3], b[4], shopT[i % 3], { windows: false, seed: i + 3 });
+      });
+    [[-248, -78, -222, -54, 34], [-214, -74, -188, -54, 30], [-180, -80, -154, -56, 38], [-146, -76, -120, -54, 32]]
+      .forEach(function (b, i) { aptSlab(b[0], b[1], b[2], b[3], b[4], '#C7D3E4', i + 1); });
+
+    /* 9로 동측 북쪽 상가 */
+    [[74, -18, 104, 4], [108, -18, 138, 2], [142, -18, 172, 4], [176, -18, 206, 2]]
+      .forEach(function (b, i) {
+        building(b[0], b[1], b[2], b[3], 9.4 + (i % 3) * 2.6, shopT[i % 3], { windows: false, seed: i + 7 });
+      });
+    [[108, 10, 138, 38, 20], [142, 12, 172, 36, 14], [176, 12, 204, 38, 16]]
+      .forEach(function (b, i) {
+        building(b[0], b[1], b[2], b[3], b[4], shopT[(i + 2) % 3], { windows: false, seed: i + 9 });
+      });
+    /* 8로 남측 동쪽 아파트 */
+    [[84, -70, 112, -52, 32], [116, -74, 144, -56, 36], [148, -68, 176, -50, 30]]
+      .forEach(function (b, i) { aptSlab(b[0], b[1], b[2], b[3], b[4], '#C4D0E1', i + 2); });
+    [[84, -50, 120, -42, 12], [124, -50, 160, -42, 13]]
+      .forEach(function (b, i) {
+        building(b[0], b[1], b[2], b[3], b[4], shopT[i % 3], { windows: false, seed: i + 11 });
+      });
+
+    /* 역 뒤쪽 블록 */
+    [[-104, 76, -68, 94, 12], [-60, 76, -24, 94, 15], [62, 74, 96, 92, 18], [100, 76, 134, 94, 12]]
+      .forEach(function (b, i) {
+        building(b[0], b[1], b[2], b[3], b[4], shopT[(i + 1) % 3], { windows: false, seed: i + 13 });
+      });
 
     /* ---------- 바닥 글자 ---------- */
-    labels.push({ t: '김포한강9로', x: 24, y: 0, z: 0, axis: 'x', size: 3.2, color: 'rgba(240,245,252,.62)' });
-    labels.push({ t: '구래역', x: -108, y: -30, z: 0.06, axis: 'x', size: 3.0, color: 'rgba(18,39,76,.42)' });
+    labels.push({ t: '김포한강9로', x: 34, y: 16, z: 0.07, axis: 'y', px: 10.5, color: 'rgba(214,224,238,.62)' });
+    labels.push({ t: '김포한강8로', x: -80, y: -29, z: 0.07, axis: 'x', px: 10.5, color: 'rgba(214,224,238,.62)' });
+    labels.push({ t: '김포한강8로', x: 62, y: -29, z: 0.07, axis: 'x', px: 10.5, color: 'rgba(214,224,238,.62)' });
 
+    /* ---------- 화면 고정 이름표 ---------- */
+    tag(-4, -18.3, 3.9, '1F 신한은행', { px: 10, color: '#FFFFFF', bg: '#0C46C4', line: '#0A379E', dx: 0, dy: 0 });
+    tag(-34, -40.4, 6, '나비마을 아파트촌', { px: 10.5, color: '#16274A', bg: 'rgba(255,255,255,.97)', line: 'rgba(22,39,74,.16)', dx: 0, dy: 12 });
+    tag(50, 48, 13.4, '구래역', { px: 10.5, color: '#16274A', bg: 'rgba(255,255,255,.97)', line: 'rgba(22,39,74,.16)', dx: 22, dy: -10 });
   }
 
   function buildCar(m, dt) {
-    m.x += m.dir * m.speed * dt;
-    if (m.dir > 0 && m.x > GROUND.x1 + 12) { m.x = GROUND.x0 - 12; }
-    if (m.dir < 0 && m.x < GROUND.x0 - 12) { m.x = GROUND.x1 + 12; }
+    var vert = m.axis === 'y';
+    if (vert) {
+      m.y += m.dir * m.speed * dt;
+      if (m.dir > 0 && m.y > GROUND.y1 + 12) { m.y = GROUND.y0 - 12; }
+      if (m.dir < 0 && m.y < GROUND.y0 - 12) { m.y = GROUND.y1 + 12; }
+    } else {
+      m.x += m.dir * m.speed * dt;
+      if (m.dir > 0 && m.x > GROUND.x1 + 12) { m.x = GROUND.x0 - 12; }
+      if (m.dir < 0 && m.x < GROUND.x0 - 12) { m.x = GROUND.x1 + 12; }
+    }
     var u = m.u;
     u.faces.length = 0;
     cur = u;
     u.dc[0] = m.x; u.dc[1] = m.y; u.dc[2] = m.h * 0.5;
-    var x0 = m.x - m.len / 2, x1 = m.x + m.len / 2;
-    var y0 = m.y - m.w / 2, y1 = m.y + m.w / 2;
+    var hl = m.len / 2, hw = m.w / 2;
+    var x0 = m.x - (vert ? hw : hl), x1 = m.x + (vert ? hw : hl);
+    var y0 = m.y - (vert ? hl : hw), y1 = m.y + (vert ? hl : hw);
     box(x0, y0, x1, y1, 0.14, m.h, m.color, { top: 1.1, south: 0.86, west: 0.74 });
-    box(x0 + m.len * 0.24, y0 + 0.15, x1 - m.len * 0.24, y1 - 0.15, m.h, m.h + 0.55, '#D9E6F5', { top: 1.05 });
+    var inx = vert ? 0.15 : m.len * 0.24;
+    var iny = vert ? m.len * 0.24 : 0.15;
+    box(x0 + inx, y0 + iny, x1 - inx, y1 - iny, m.h, m.h + 0.55, '#D9E6F5', { top: 1.05 });
   }
 
   /* ============================================================
@@ -384,6 +486,11 @@
     ctx.fillStyle = f.fill;
     ctx.fill();
     ctx.globalAlpha = 1;
+    if (f.n) {
+      ctx.strokeStyle = 'rgba(26,42,68,.11)';
+      ctx.lineWidth = 0.9;
+      ctx.stroke();
+    }
   }
 
   function drawFlat(f) {
@@ -433,8 +540,8 @@
     }
   })();
   var ROUTE_LEN = segLen.reduce(function (a, b) { return a + b; }, 0);
-  var CROSS_D = segLen[0] + segLen[1];
-  var ACROSS_D = CROSS_D + segLen[2];
+  var CROSS_D = segLen[0];
+  var ACROSS_D = CROSS_D + segLen[1];
   var STEP_D = [CROSS_D, ACROSS_D];
 
   var sim = { on: false, done: false, t: 0, dist: 0 };
@@ -570,19 +677,26 @@
       if (X < -140 || X > W + 140 || Y < -80 || Y > H + 80) { continue; }
       var ax = L.axis === 'x' ? [CY, -SY * SP] : [-SY, -CY * SP];
       var ang = Math.atan2(ax[1], ax[0]);
-      var size = Math.max(8, L.size * cam.s);
+      var kk = cam.s / baseScale;
+      var size = Math.max(8, L.px ? L.px * kk : L.size * cam.s);
       ctx.save();
       ctx.translate(X, Y);
       ctx.rotate(ang);
       ctx.font = '800 ' + size.toFixed(1) + 'px Pretendard, "Noto Sans KR", sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
+      if (L.halo) {
+        ctx.lineWidth = Math.max(2, size * 0.28);
+        ctx.strokeStyle = L.halo;
+        ctx.lineJoin = 'round';
+      }
       ctx.fillStyle = L.color;
       var chars = L.t.split('');
       var widths = chars.map(function (c) { return ctx.measureText(c).width; });
       var total = widths.reduce(function (a, b) { return a + b; }, 0) + (chars.length - 1) * size * 0.16;
       var cx0 = -total / 2;
       for (var c2 = 0; c2 < chars.length; c2++) {
+        if (L.halo) { ctx.strokeText(chars[c2], cx0 + widths[c2] / 2, 0); }
         ctx.fillText(chars[c2], cx0 + widths[c2] / 2, 0);
         cx0 += widths[c2] + size * 0.16;
       }
@@ -591,7 +705,9 @@
   }
 
   function drawWallLabels() {
-    var ang = Math.atan2(-SY * SP, CY);
+    if (cam.s < 2.3) { return; }
+    var angX = Math.atan2(-SY * SP, CY);
+    var angY = Math.atan2(-CY * SP, -SY);
     for (var i = 0; i < wallLabels.length; i++) {
       var L = wallLabels[i];
       var X = px(L.x, L.y), Y = py(L.x, L.y, L.z);
@@ -599,7 +715,7 @@
       var size = Math.max(6, L.size * cam.s);
       ctx.save();
       ctx.translate(X, Y);
-      ctx.rotate(ang);
+      ctx.rotate(L.axis === 'y' ? angY : angX);
       ctx.font = '800 ' + size.toFixed(1) + 'px Pretendard, "Noto Sans KR", sans-serif';
       ctx.textAlign = L.align;
       ctx.textBaseline = 'middle';
@@ -607,6 +723,95 @@
       ctx.fillText(L.t, 0, 0);
       ctx.restore();
     }
+  }
+
+  function roundBox(x, y, w, h, r) {
+    ctx.beginPath();
+    if (ctx.roundRect) { ctx.roundRect(x, y, w, h, r); return; }
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function drawTags(dt) {
+    for (var i = 0; i < tags.length; i++) {
+      var T = tags[i], o = T.o;
+      var X = px(T.x, T.y), Y = py(T.x, T.y, T.z);
+      if (X < -60 || X > W + 60 || Y < -30 || Y > H + 30) { continue; }
+      var fz = o.px || 10;
+      ctx.font = '900 ' + fz + 'px Pretendard, "Noto Sans KR", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      var tw2 = ctx.measureText(T.t).width;
+      var bw = tw2 + 15, bh = fz + 9;
+      var ndx = o.dx || 0, ndy = o.dy || 0;
+      var bx = X + ndx - bw / 2, by = Y + ndy - bh / 2;
+      if (o.leader) {
+        ctx.beginPath();
+        ctx.moveTo(X, Y);
+        ctx.lineTo(X + ndx, Y + ndy);
+        ctx.strokeStyle = o.bg || '#fff';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(X, Y, 2.4, 0, Math.PI * 2);
+        ctx.fillStyle = o.bg || '#fff';
+        ctx.fill();
+      }
+      ctx.save();
+      ctx.shadowColor = 'rgba(17,24,39,.2)';
+      ctx.shadowBlur = 7;
+      ctx.shadowOffsetY = 2;
+      roundBox(bx, by, bw, bh, bh / 2);
+      ctx.fillStyle = o.bg || 'rgba(255,255,255,.97)';
+      ctx.fill();
+      ctx.restore();
+      if (o.line) {
+        roundBox(bx, by, bw, bh, bh / 2);
+        ctx.strokeStyle = o.line;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+      ctx.fillStyle = o.color || '#14213A';
+      ctx.fillText(T.t, bx + bw / 2, by + bh / 2 + 0.5);
+    }
+  }
+
+  /* 실제 방향을 보여주는 작은 나침반 (북쪽 = 화면 위 기준으로 회전) */
+  function drawCompass() {
+    if (W < 240) { return; }
+    var r = 13, cx = W - 30, cy = 84;
+    var nx = -SY, ny = -CY * SP;
+    var len = Math.sqrt(nx * nx + ny * ny) || 1;
+    nx /= len; ny /= len;
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(cx, cy, r + 7, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(255,255,255,.88)';
+    ctx.fill();
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = 'rgba(17,24,39,.12)';
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(cx - nx * r * 0.55, cy - ny * r * 0.55);
+    ctx.lineTo(cx + nx * r * 0.82, cy + ny * r * 0.82);
+    ctx.strokeStyle = '#12274C';
+    ctx.lineWidth = 2.2;
+    ctx.lineCap = 'round';
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(cx + nx * r * 0.82, cy + ny * r * 0.82, 2.1, 0, Math.PI * 2);
+    ctx.fillStyle = '#B8EA38';
+    ctx.fill();
+    ctx.font = '900 8.5px Pretendard, ' + '"Noto Sans KR", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#3F4E66';
+    ctx.fillText('N', cx - nx * (r + 2), cy - ny * (r + 2));
+    ctx.restore();
   }
 
   function edgeFog() {
@@ -670,6 +875,8 @@
     drawWallLabels();
     drawMarker(now);
     drawLabels();
+    drawTags();
+    drawCompass();
     edgeFog();
     updatePins();
     if (openPin) { placeBubble(openPin); }
@@ -680,28 +887,28 @@
      ============================================================ */
   var PINS = [
     {
-      id: 'exit', x: -97, y: -13.4, z: 8.1, n: '1',
+      id: 'exit', x: 48, y: 22, z: 7.4, n: '1',
       label: '구래역 4번 출구', tag: '출발',
       title: '구래역 4번 출구',
-      desc: '김포골드라인 구래역 4번 출구입니다. 출구에서 나와 김포한강9로 방향으로 직진한 뒤, 횡단보도를 건너면 됩니다. 도보 약 6분, 346m입니다.'
+      desc: '김포골드라인 구래역 4번 출구입니다. 출구에서 나와 김포한강9로 동측 보도를 따라 남쪽으로 내려온 뒤, 횡단보도를 건너면 됩니다. 도보 약 6분, 346m입니다.'
     },
     {
-      id: 'cross', x: -44, y: -1, z: 0.7, n: '2',
+      id: 'cross', x: 33, y: -8, z: 0.7, n: '2',
       label: '횡단보도', tag: '2단계',
       title: '김포한강9로 횡단보도',
-      desc: '김포한강9로를 신호에 맞춰 건넙니다. 건너편에 다이소와 신한은행이 있는 김포센트럴프라자가 보입니다.'
+      desc: '김포한강9로를 신호에 맞춰 건넙니다. 길 건너편에 신한은행이 있는 김포센트럴프라자와 그 뒤로 나비마을 아파트촌이 보입니다.'
     },
     {
-      id: 'daiso', x: 112, y: 13.4, z: 9.2, n: '3', compact: true,
+      id: 'daiso', x: -52, y: -18.6, z: 10.4, n: '3', compact: true,
       label: '다이소', tag: '이정표',
       title: '다이소 구래점',
-      desc: '다이소 건물 바로 옆이 김포센트럴프라자입니다. 1층에 신한은행이 있어 건물을 찾기 쉽습니다.'
+      desc: '다이소 건물 바로 옆이 김포센트럴프라자입니다. 1층 신한은행이 있어 건물을 찾기 쉽습니다.'
     },
     {
-      id: 'tower', x: 75, y: 14, z: 36.4, n: '4',
+      id: 'tower', x: -8, y: -18, z: 37.2, n: '4',
       label: '김포센트럴프라자', tag: '도착',
       title: '김포센트럴프라자 6F, 9F',
-      desc: '6층 606호 공드림, 9층 904호, 905호 목동키입니다. 1층 신한은행 옆 엘리베이터로 올라오시면 됩니다.'
+      desc: '6층 606호 공드림, 9층 904호, 905호 목동키입니다. 1층 신한은행이 있는 건물이며, 엘리베이터로 올라오시면 됩니다.'
     }
   ];
 
@@ -883,12 +1090,12 @@
      7. 길안내 시뮬레이션
      ============================================================ */
   var STEP_TEXT = [
-    '구래역 4번 출구에서 나와 김포한강9로 방향으로 직진합니다.',
-    '김포한강9로 횡단보도를 건너 다이소, 신한은행 쪽으로 이동합니다.',
-    '김포센트럴프라자 도착. 6층 공드림, 9층 목동키입니다.'
+    '구래역 4번 출구에서 나와 김포한강9로 동측 보도를 따라 남쪽으로 내려옵니다.',
+    '김포한강9로 횡단보도를 건너 신한은행이 있는 쪽으로 이동합니다.',
+    '김포센트럴프라자 도착. 길 건너편이 나비마을 아파트촌입니다.'
   ];
   var IDLE_TEXT = '구래역 4번 출구에서 346m, 도보 약 6분 거리입니다.';
-  var DONE_TEXT = '도착했습니다. 1층 신한은행 옆 엘리베이터로 6층, 9층에 오르시면 됩니다.';
+  var DONE_TEXT = '도착했습니다. 1층 신한은행이 있는 김포센트럴프라자입니다. 엘리베이터로 6층 공드림, 9층 목동키에 오르시면 됩니다.';
 
   function simDist(t) {
     for (var i = 0; i < TIMELINE.length - 1; i++) {
@@ -992,9 +1199,9 @@
     else { pads = { l: 10, r: 10, t: 52, b: 122 }; }
 
     var ratio = W / Math.max(1, H);
-    if (ratio >= 1.45) { baseYaw = 0.30; basePitch = 0.60; }
-    else if (ratio >= 1.05) { baseYaw = 0.58; basePitch = 0.62; }
-    else { baseYaw = 1.02; basePitch = 0.62; }
+    if (ratio >= 1.7) { FIT = FIT_WIDE; baseYaw = -0.33; basePitch = 0.52; }
+    else if (ratio >= 1.15) { FIT = FIT_MID; baseYaw = -0.36; basePitch = 0.58; }
+    else { FIT = FIT_TALL; baseYaw = -0.24; basePitch = 0.68; }
     var cyw = Math.cos(baseYaw), syw = Math.sin(baseYaw);
     var spw = Math.sin(basePitch), cpw = Math.cos(basePitch);
     var fx = (FIT.x0 + FIT.x1) / 2, fy = (FIT.y0 + FIT.y1) / 2;

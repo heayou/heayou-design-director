@@ -173,6 +173,32 @@
     shaftCar.style.top = (r.top - box.top + r.height / 2 - h / 2) + 'px';
   }
 
+  /* 화면 우측 플로팅 미니 엘리베이터 */
+  const miniLift = $('#miniLift');
+  const miniFloor = $('#mlFloor');
+  const miniBtns = $$('.ml-btn');
+  let heroOut = false;
+  let mapNear = false;
+
+  function paintMini() {
+    if (!miniLift) return;
+    if (miniFloor) miniFloor.textContent = String(state.floor);
+    miniBtns.forEach(b => {
+      const on = b.dataset.floor === String(state.floor);
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  function syncMini() {
+    if (!miniLift) return;
+    const on = heroOut && !mapNear && window.scrollY > 80;
+    miniLift.classList.toggle('is-on', on);
+    miniLift.setAttribute('aria-hidden', on ? 'false' : 'true');
+  }
+
+  miniBtns.forEach(b => b.addEventListener('click', () => setFloor(Number(b.dataset.floor))));
+
   function paintFloorUI() {
     const f = state.floor;
     const meta = FLOOR[f];
@@ -186,6 +212,7 @@
     shaftFloors.forEach(s => s.classList.toggle('is-on', s.dataset.sf === String(f)));
     shaftFloors.forEach(s => s.classList.toggle('is-hi', s.dataset.sf === '9' || s.dataset.sf === '6'));
     placeCar();
+    paintMini();
   }
 
   function countDisplay(to) {
@@ -653,6 +680,28 @@
     }
     sfx.pop();
   });
+
+  /* ---------------- floating mini lift ---------------- */
+  if (miniLift) {
+    if ('IntersectionObserver' in window) {
+      const heroLiftEl = $('#lift');
+      if (heroLiftEl) {
+        new IntersectionObserver(es => {
+          heroOut = !es[0].isIntersecting;
+          syncMini();
+        }, { threshold: 0.01 }).observe(heroLiftEl);
+      }
+      const mapEl = $('#map3d');
+      if (mapEl) {
+        new IntersectionObserver(es => {
+          mapNear = es[0].isIntersecting && es[0].intersectionRatio > 0.2;
+          syncMini();
+        }, { threshold: [0, 0.2, 0.55] }).observe(mapEl);
+      }
+    }
+    window.addEventListener('scroll', syncMini, { passive: true });
+    syncMini();
+  }
 
   /* ---------------- init ---------------- */
   paintTheme();
