@@ -42,8 +42,8 @@
   var TOTAL = 346;
 
   /* 화면 비율에 따라 보여줄 범위를 따로 잡는다. 넓은 화면은 주변 시가지까지, 세로 화면은 핵심만 */
-  var FIT_WIDE = { x0: -248, x1: 206, y0: -104, y1: 96, z1: 46 };
-  var FIT_MID = { x0: -160, x1: 132, y0: -92, y1: 86, z1: 48 };
+  var FIT_WIDE = { x0: -200, x1: 178, y0: -96, y1: 88, z1: 46 };
+  var FIT_MID = { x0: -150, x1: 126, y0: -90, y1: 84, z1: 48 };
   var FIT_TALL = { x0: -110, x1: 96, y0: -88, y1: 84, z1: 48 };
   var FIT = FIT_TALL;
   var GROUND = { x0: -320, x1: 380, y0: -300, y1: 300 };
@@ -1199,8 +1199,8 @@
     else { pads = { l: 10, r: 10, t: 52, b: 122 }; }
 
     var ratio = W / Math.max(1, H);
-    if (ratio >= 1.7) { FIT = FIT_WIDE; baseYaw = -0.33; basePitch = 0.52; }
-    else if (ratio >= 1.15) { FIT = FIT_MID; baseYaw = -0.36; basePitch = 0.58; }
+    if (ratio >= 1.7) { FIT = FIT_WIDE; baseYaw = -0.32; basePitch = 0.50; }
+    else if (ratio >= 1.15) { FIT = FIT_MID; baseYaw = -0.34; basePitch = 0.56; }
     else { FIT = FIT_TALL; baseYaw = -0.24; basePitch = 0.68; }
     var cyw = Math.cos(baseYaw), syw = Math.sin(baseYaw);
     var spw = Math.sin(basePitch), cpw = Math.cos(basePitch);
