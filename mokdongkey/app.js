@@ -1,5 +1,5 @@
 /* =========================================================
-   공드림 6F / 목동키 9F
+   공드림 6F / 목동키 9F  /  v2
    ========================================================= */
 (() => {
   'use strict';
@@ -46,9 +46,10 @@
   }
   const sfx = {
     click: () => tone(520, 0.05, 'square', 0.03),
-    move: () => { tone(180, 0.18, 'triangle', 0.035, 0, 260); },
-    ding: () => { tone(880, 0.22, 'sine', 0.06); tone(1318, 0.3, 'sine', 0.045, 0.12); },
-    pop: () => { tone(740, 0.06, 'sine', 0.05, 0, 1100); },
+    press: () => { tone(240, 0.09, 'triangle', 0.045, 0, 150); },
+    move: () => { tone(150, 0.2, 'triangle', 0.035, 0, 230); },
+    ding: () => { tone(880, 0.2, 'sine', 0.055); tone(1318, 0.32, 'sine', 0.04, 0.11); },
+    pop: () => tone(740, 0.06, 'sine', 0.05, 0, 1100),
     key: () => { tone(1046, 0.09, 'triangle', 0.05); tone(1568, 0.16, 'triangle', 0.04, 0.08); },
     win: () => {
       [523, 659, 784, 1046].forEach((f, i) => tone(f, 0.24, 'triangle', 0.05, i * 0.09));
@@ -70,7 +71,7 @@
       el.style.opacity = '0';
       el.style.transform = 'translateY(-6px)';
       setTimeout(() => el.remove(), 320);
-    }, 2400);
+    }, 2500);
   }
 
   /* ---------------- confetti ---------------- */
@@ -78,7 +79,7 @@
   const ctx2d = canvas.getContext('2d');
   let parts = [];
   let raf = null;
-  const palette = ['#B4E33D', '#E9F7CA', '#9DBBFF', '#0F1E3D', '#FFFFFF', '#6F9E14'];
+  const palette = ['#B8EA38', '#D8FA7C', '#8FB3FF', '#0A1730', '#FFFFFF', '#6E9B00'];
 
   function fitCanvas() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -132,52 +133,72 @@
   function celebrate(el) {
     if (!el) return;
     const r = el.getBoundingClientRect();
-    burst(r.left + r.width / 2, r.top + r.height / 2, 34, 1.1);
-    setTimeout(() => burst(window.innerWidth * 0.22, window.innerHeight * 0.42, 26, 1), 120);
-    setTimeout(() => burst(window.innerWidth * 0.78, window.innerHeight * 0.38, 26, 1), 200);
+    burst(r.left + r.width / 2, r.top + r.height / 2, 32, 1.1);
+    setTimeout(() => burst(window.innerWidth * 0.22, window.innerHeight * 0.42, 24, 1), 120);
+    setTimeout(() => burst(window.innerWidth * 0.78, window.innerHeight * 0.38, 24, 1), 200);
   }
 
-  /* ---------------- mode / elevator ---------------- */
+  /* ---------------- floor / elevator ---------------- */
   const doors = $('#doors');
   const doorFloor = $('#doorFloor');
   const doorName = $('#doorName');
-  const elev = $('#elev');
+  const lift = $('#lift');
   const dispFloor = $('#dispFloor');
-  const nowFloor = $('#nowFloor');
   const nowName = $('#nowName');
+  const nowTag = $('#nowTag');
+  const liftFootNum = $('#liftFootNum');
+  const heroNote = $('#heroNote');
   const themeColor = $('#themeColor');
   const swBtns = $$('.fs-btn');
-  const ebtns = $$('.ebtn');
-  const flRows = $$('.fl[data-fl]');
+  const lbtns = $$('.lbtn');
+  const shaftFloors = $$('.ls-floor');
+  const shaftCar = $('#shaftCar');
+
+  const FLOOR = {
+    6: { name: '공드림', tag: '초등 / 예비중', mode: 'dream' },
+    9: { name: '목동키', tag: '중등 / 고등', mode: 'key' }
+  };
 
   function paintTheme() {
-    const dream = state.mode === 'dream';
     html.dataset.mode = state.mode;
-    if (themeColor) themeColor.setAttribute('content', dream ? '#E9F7CA' : '#0B1730');
+    if (themeColor) themeColor.setAttribute('content', state.mode === 'dream' ? '#0A1730' : '#0A1730');
+  }
+
+  function placeCar() {
+    if (!shaftCar) return;
+    const target = shaftFloors.find(f => f.dataset.sf === String(state.floor));
+    if (!target) return;
+    const box = shaftCar.parentElement.getBoundingClientRect();
+    const r = target.getBoundingClientRect();
+    const h = shaftCar.offsetHeight;
+    shaftCar.style.top = (r.top - box.top + r.height / 2 - h / 2) + 'px';
   }
 
   function paintFloorUI() {
     const f = state.floor;
-    const name = f === 6 ? '공드림' : '목동키';
-    if (elev) elev.dataset.floor = String(f);
-    if (nowFloor) nowFloor.textContent = String(f);
-    if (nowName) nowName.textContent = name;
-    if (dispFloor) dispFloor.textContent = String(f);
+    const meta = FLOOR[f];
+    if (lift) lift.dataset.floor = String(f);
+    if (nowName) nowName.textContent = meta.name;
+    if (nowTag) nowTag.textContent = meta.tag;
+    if (liftFootNum) liftFootNum.textContent = f === 6 ? '6F ↔ 9F' : '9F ↔ 6F';
 
     swBtns.forEach(b => b.setAttribute('aria-pressed', b.dataset.floor === String(f) ? 'true' : 'false'));
-    ebtns.forEach(b => b.classList.toggle('is-on', b.dataset.goto === String(f)));
-    flRows.forEach(r => r.classList.toggle('is-active', r.dataset.fl === String(f)));
+    lbtns.forEach(b => b.classList.toggle('is-on', b.dataset.goto === String(f)));
+    shaftFloors.forEach(s => s.classList.toggle('is-on', s.dataset.sf === String(f)));
+    shaftFloors.forEach(s => s.classList.toggle('is-hi', s.dataset.sf === '9' || s.dataset.sf === '6'));
 
     $$('.hero-copy').forEach(c => {
-      const on = c.dataset.copy === state.mode;
+      const on = c.dataset.copy === meta.mode;
       c.hidden = !on;
-      if (on) { c.style.animation = 'none'; void c.offsetWidth; c.style.animation = 'resultIn .45s ease'; }
+      if (on) { c.style.animation = 'none'; void c.offsetWidth; c.style.animation = 'copyIn .45s ease'; }
     });
 
-    $$('.stage-card').forEach(c => { c.hidden = c.dataset.stageCard !== String(f); });
-    $$('.flr[data-plate]').forEach(p => p.classList.toggle('is-on', p.dataset.plate === String(f)));
-    const car = $('#svgCar');
-    if (car) car.style.transform = f === 9 ? 'translateY(-118px)' : 'translateY(0px)';
+    if (heroNote) {
+      heroNote.textContent = f === 6
+        ? '지금은 6층 공드림입니다. 조작반에서 9층 버튼을 누르면 문이 닫혔다 열리며 9층으로 바뀝니다.'
+        : '지금은 9층 목동키입니다. 6층 버튼을 누르면 다시 6층 공드림으로 내려갑니다.';
+    }
+    placeCar();
   }
 
   function countDisplay(to) {
@@ -185,128 +206,162 @@
     const from = parseInt(dispFloor.textContent, 10) || to;
     if (from === to || reduced) { dispFloor.textContent = String(to); return; }
     const start = performance.now();
-    const dur = 480;
+    const dur = 620;
     const step = now => {
       const t = Math.min(1, (now - start) / dur);
       const v = Math.round(from + (to - from) * (1 - Math.pow(1 - t, 3)));
       dispFloor.textContent = String(v);
       if (t < 1) requestAnimationFrame(step);
+      else dispFloor.textContent = String(to);
     };
     requestAnimationFrame(step);
   }
 
+  function arriveFx(floor) {
+    const btn = lbtns.find(b => b.dataset.goto === String(floor));
+    if (btn) {
+      btn.classList.remove('is-arrive');
+      void btn.offsetWidth;
+      btn.classList.add('is-arrive');
+      setTimeout(() => btn.classList.remove('is-arrive'), 1000);
+    }
+    sfx.ding();
+    if (btn) celebrate(btn);
+    toast(`${floor}층 ${FLOOR[floor].name} 도착`);
+  }
+
   function setFloor(floor, opts = {}) {
-    const { animate = true, scrollTo = null } = opts;
     if (floor !== 6 && floor !== 9) return;
     if (state.busy) return;
 
+    const btn = lbtns.find(b => b.dataset.goto === String(floor));
+    if (btn) {
+      btn.classList.add('is-pressed');
+      setTimeout(() => btn.classList.remove('is-pressed'), 190);
+    }
+    sfx.press();
+
     if (floor === state.floor) {
-      sfx.click();
-      toast(`이미 ${floor}층 ${floor === 6 ? '공드림' : '목동키'}이에요`);
-      if (scrollTo) $(scrollTo)?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+      setTimeout(() => {
+        toast(`이미 ${floor}층 ${FLOOR[floor].name}이에요`);
+      }, 160);
       return;
     }
 
     state.floor = floor;
-    state.mode = floor === 6 ? 'dream' : 'key';
-    sfx.move();
-    countDisplay(floor);
-
+    state.mode = FLOOR[floor].mode;
     if (doorFloor) doorFloor.textContent = String(floor);
-    if (doorName) doorName.textContent = floor === 6 ? '공드림' : '목동키';
+    if (doorName) doorName.textContent = FLOOR[floor].name;
+    if (lift) lift.dataset.dir = floor > 6 ? 'up' : 'down';
 
-    if (!animate || reduced) {
-      doors?.classList.add('closed');
+    if (reduced) {
       paintTheme();
+      countDisplay(floor);
       paintFloorUI();
-      setTimeout(() => {
-        doors?.classList.remove('closed');
-        sfx.ding();
-        toast(`${floor}층 ${floor === 6 ? '공드림' : '목동키'} 도착`);
-        if (scrollTo) $(scrollTo)?.scrollIntoView({ block: 'start' });
-      }, 260);
+      arriveFx(floor);
       return;
     }
 
     state.busy = true;
     doors?.classList.add('closed');
+    sfx.move();
+    countDisplay(floor);
+
     setTimeout(() => {
       paintTheme();
       paintFloorUI();
-    }, 420);
+    }, 520);
+
     setTimeout(() => {
       doors?.classList.remove('closed');
-      sfx.ding();
-      toast(`${floor}층 ${floor === 6 ? '공드림' : '목동키'} 도착`);
-      celebrate(ebtns.find(b => b.dataset.goto === String(floor)));
-      if (scrollTo) $(scrollTo)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }, 760);
-    setTimeout(() => { state.busy = false; }, 1120);
+      arriveFx(floor);
+      if (lift) lift.removeAttribute('data-dir');
+    }, 1180);
+
+    setTimeout(() => { state.busy = false; }, 1560);
   }
 
   swBtns.forEach(b => b.addEventListener('click', () => setFloor(Number(b.dataset.floor))));
-  ebtns.forEach(b => b.addEventListener('click', () => setFloor(Number(b.dataset.goto))));
-  flRows.forEach(r => r.addEventListener('click', () => setFloor(Number(r.dataset.fl))));
-  $$('.flr[data-plate]').forEach(p => {
-    const go = () => setFloor(Number(p.dataset.plate), { scrollTo: p.dataset.plate === '6' ? '#dream' : '#key' });
-    p.addEventListener('click', go);
-    p.addEventListener('keydown', e => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); }
+  lbtns.forEach(b => b.addEventListener('click', () => setFloor(Number(b.dataset.goto))));
+
+  /* ---------------- tilt (panel) ---------------- */
+  if (finePointer && !reduced) {
+    const plate = $('.lift-plate');
+    const wrapEl = $('.hero-lift');
+    if (plate && wrapEl) {
+      wrapEl.addEventListener('pointermove', e => {
+        const r = wrapEl.getBoundingClientRect();
+        const dx = (e.clientX - r.left) / r.width - 0.5;
+        const dy = (e.clientY - r.top) / r.height - 0.5;
+        plate.style.setProperty('--ty', (dx * 6).toFixed(2) + 'deg');
+        plate.style.setProperty('--tx', (-dy * 5).toFixed(2) + 'deg');
+      });
+      wrapEl.addEventListener('pointerleave', () => {
+        plate.style.setProperty('--ty', '0deg');
+        plate.style.setProperty('--tx', '0deg');
+      });
+    }
+  }
+
+  /* ---------------- tower cutaway ---------------- */
+  const tower = $('#tower');
+  const twCard = $('#twCard');
+  const TOWER = {
+    6: {
+      floor: '6F', name: '공드림', badge: '초등 / 예비중',
+      title: '평일 영어 수학, 토요일 없이',
+      desc: '목동키가 만든 라이트 버전. 초등 고학년과 예비중1의 영어, 수학을 평일에만 봅니다.',
+      list: ['예비초5, 6 / 예비중1', '월수금 또는 화목, 주 2회', '토요일 수업 없음'],
+      link: '#dream', linkText: '6층 이야기 보기'
+    },
+    9: {
+      floor: '9F', name: '목동키', badge: '중등 / 고등',
+      title: '중등 내신부터 고등 입시까지',
+      desc: '소수정예 수업과 1회 청강, 자습 계획까지 세우는 키플랜 자습으로 내신과 입시를 함께 봅니다.',
+      list: ['중등, 고등 / 영어, 수학, 국어', '소수정예와 1회 청강', '2018년 개원'],
+      link: '#key', linkText: '9층 이야기 보기'
+    }
+  };
+
+  function paintTower(floor, animate) {
+    if (!tower || !twCard) return;
+    const data = TOWER[floor];
+    $$('.tw-floor--brand', tower).forEach(el => {
+      const on = el.dataset.tw === String(floor);
+      el.classList.toggle('is-out', on);
+      el.classList.toggle('is-dim', !on);
+      el.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    twCard.dataset.floor = String(floor);
+    $('#twcFloor').textContent = data.floor;
+    $('#twcName').textContent = data.name;
+    $('#twcBadge').textContent = data.badge;
+    $('#twcTitle').textContent = data.title;
+    $('#twcDesc').textContent = data.desc;
+    const list = $('#twcList');
+    list.innerHTML = '';
+    data.list.forEach(t => {
+      const li = document.createElement('li');
+      li.textContent = t;
+      list.appendChild(li);
+    });
+    const link = $('#twcLink');
+    link.setAttribute('href', data.link);
+    link.innerHTML = data.linkText + ' <svg aria-hidden="true"><use href="#i-arrow"/></svg>';
+    if (animate) {
+      twCard.animate(
+        [{ opacity: .3, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }],
+        { duration: reduced ? 1 : 320, easing: 'cubic-bezier(.2,.8,.2,1)' }
+      );
+    }
+  }
+
+  $$('.tw-floor--brand').forEach(el => {
+    el.addEventListener('click', () => {
+      sfx.click();
+      paintTower(Number(el.dataset.tw), true);
     });
   });
-
-  /* ---------------- 3d stage ---------------- */
-  const stage = $('#stage');
-  const iso = $('#iso');
-  let rot = 0;
-  let dragging = false;
-  let startX = 0;
-  let startRot = 0;
-
-  function applyRot() {
-    if (iso) iso.style.setProperty('--ry', (rot * 0.52).toFixed(2) + 'deg');
-  }
-  applyRot();
-
-  function pointDown(e) {
-    if (e.target.closest('.stage-info')) return;
-    dragging = true;
-    startX = e.clientX;
-    startRot = rot;
-    stage.classList.add('dragging');
-    $('#stageHint')?.remove();
-  }
-  function pointMove(e) {
-    if (!dragging) return;
-    const dx = e.clientX - startX;
-    rot = Math.max(-34, Math.min(34, startRot + dx * 0.16));
-    applyRot();
-  }
-  function pointUp(e) {
-    if (!dragging) return;
-    dragging = false;
-    stage.classList.remove('dragging');
-  }
-  if (stage) {
-    stage.addEventListener('pointerdown', pointDown);
-    stage.addEventListener('pointermove', pointMove);
-    stage.addEventListener('pointerup', pointUp);
-    stage.addEventListener('pointercancel', pointUp);
-    stage.addEventListener('pointerleave', pointUp);
-    stage.addEventListener('keydown', e => {
-      if (e.key === 'ArrowLeft') { rot = Math.max(-34, rot - 8); applyRot(); }
-      if (e.key === 'ArrowRight') { rot = Math.min(34, rot + 8); applyRot(); }
-    });
-    stage.tabIndex = 0;
-    stage.setAttribute('aria-label', '건물 그림. 좌우 방향키로 돌려 볼 수 있습니다.');
-  }
-  function nudge(d) {
-    sfx.click();
-    rot = Math.max(-34, Math.min(34, rot + d));
-    applyRot();
-  }
-  $('#rotL')?.addEventListener('click', () => nudge(-14));
-  $('#rotR')?.addEventListener('click', () => nudge(14));
 
   /* ---------------- flip quotes ---------------- */
   $$('[data-flip]').forEach(q => {
@@ -341,9 +396,10 @@
       const k = $('#mazeKey');
       if (k) k.style.opacity = '1';
     }
-    if (pop) {
-      const b = keyBtn;
-      if (b) { b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); }
+    if (pop && keyBtn) {
+      keyBtn.classList.remove('pop');
+      void keyBtn.offsetWidth;
+      keyBtn.classList.add('pop');
     }
   }
   function updateKeyCount(withToast = true) {
@@ -499,10 +555,8 @@
       '마지막 단계입니다. 목표를 골라 주세요'
     ];
     if (dxHint) dxHint.textContent = hints[dxStep - 1];
-    // restore selection
     $$('.dx-opts button').forEach(b => {
-      const g = b.dataset.group;
-      b.classList.toggle('is-on', answers[g] === b.dataset.value);
+      b.classList.toggle('is-on', answers[b.dataset.group] === b.dataset.value);
     });
   }
 
@@ -582,7 +636,7 @@
     const chip = $('#drChip');
     if (chip) {
       chip.textContent = plan.floor === 6 ? '6F 공드림' : '9F 목동키';
-      chip.className = 'floor-chip ' + (plan.floor === 6 ? 'lime' : 'navy');
+      chip.className = 'floor-chip ' + (plan.floor === 6 ? 'floor-chip--lime' : 'floor-chip--navy');
     }
     $('#drTitle').textContent = plan.title;
     $('#drReason').textContent = plan.reason;
@@ -594,9 +648,7 @@
       list.appendChild(li);
     });
     const cta = $('#drCta');
-    if (cta) {
-      cta.textContent = plan.floor === 6 ? '6층 공드림 상담하기' : '9층 목동키 상담하기';
-    }
+    if (cta) cta.textContent = plan.floor === 6 ? '6층 공드림 상담하기' : '9층 목동키 상담하기';
     dxResult.dataset.planFloor = String(plan.floor);
     dxResult.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
     sfx.win();
@@ -663,14 +715,14 @@
         io.unobserve(en.target);
       }
     });
-  }, { threshold: 0.14, rootMargin: '0px 0px -6% 0px' });
+  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
   $$('.reveal').forEach(el => io.observe(el));
 
   const barIO = new IntersectionObserver(entries => {
     entries.forEach(en => {
       if (en.isIntersecting) { en.target.classList.add('in'); barIO.unobserve(en.target); }
     });
-  }, { threshold: 0.4 });
+  }, { threshold: 0.35 });
   $$('.tt-row').forEach(el => barIO.observe(el));
 
   function countUp(el) {
@@ -696,24 +748,6 @@
     });
   }, { threshold: 0.5 });
   $$('[data-count]').forEach(el => countIO.observe(el));
-
-  /* ---------------- tilt ---------------- */
-  if (finePointer && !reduced) {
-    $$('[data-tilt]').forEach(el => {
-      const inner = el.querySelector('.elev') || el;
-      el.addEventListener('pointermove', e => {
-        const r = el.getBoundingClientRect();
-        const dx2 = (e.clientX - r.left) / r.width - 0.5;
-        const dy = (e.clientY - r.top) / r.height - 0.5;
-        inner.style.setProperty('--ty', (dx2 * 7).toFixed(2) + 'deg');
-        inner.style.setProperty('--tx', (-dy * 6).toFixed(2) + 'deg');
-      });
-      el.addEventListener('pointerleave', () => {
-        inner.style.setProperty('--ty', '0deg');
-        inner.style.setProperty('--tx', '0deg');
-      });
-    });
-  }
 
   /* ---------------- ripple ---------------- */
   document.addEventListener('pointerdown', e => {
@@ -746,10 +780,11 @@
   /* ---------------- init ---------------- */
   paintTheme();
   paintFloorUI();
+  paintTower(6, false);
   readKeys();
   renderStep();
-  if (window.innerWidth < 680) {
-    const floatBar = $('.float-bar');
-    floatBar?.setAttribute('aria-label', '상담 바로가기');
-  }
+  window.addEventListener('resize', placeCar);
+  window.addEventListener('load', placeCar);
+  setTimeout(placeCar, 400);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeCar);
 })();
