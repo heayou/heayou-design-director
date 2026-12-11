@@ -658,9 +658,9 @@ html[data-mode="key"] .visit-note{color:#7C8BA4}
 
 /* ---------- floating mini lift (화면 우측 고정 엘리베이터) ---------- */
 .mini-lift{
-  position:fixed;right:10px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:78;
+  position:fixed;right:12px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:78;
   display:flex;flex-direction:column;align-items:center;gap:5px;
-  padding:7px 5px 6px;width:54px;border-radius:17px;
+  padding:7px 5px 6px;width:50px;border-radius:17px;
   background:rgba(10,16,29,.9);color:#EAF1FC;
   border:1px solid rgba(255,255,255,.16);
   box-shadow:0 22px 44px -24px rgba(0,0,0,.72);
@@ -673,7 +673,7 @@ html[data-mode="key"] .visit-note{color:#7C8BA4}
 .ml-led{display:flex;align-items:baseline;justify-content:center;gap:1px;width:100%;padding:3px 0 2px;border-radius:8px;background:rgba(184,234,56,.14);color:#D8FA7C}
 .ml-led b{font-size:17px;font-weight:900;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 .ml-led i{font-size:8.5px;font-weight:900;font-style:normal}
-.ml-btn{width:42px;height:40px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+.ml-btn{width:38px;height:39px;border-radius:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;
   background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.13);color:#EAF1FC;
   transition:background .18s,transform .15s,color .18s,border-color .18s}
 .ml-btn b{font-size:15.5px;font-weight:900;line-height:1.06;font-variant-numeric:tabular-nums}
