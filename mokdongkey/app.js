@@ -1,5 +1,5 @@
 /* =========================================================
-   공드림 6F / 목동키 9F  /  v2
+   공드림 6F / 목동키 9F  / v3
    ========================================================= */
 (() => {
   'use strict';
@@ -71,7 +71,7 @@
       el.style.opacity = '0';
       el.style.transform = 'translateY(-6px)';
       setTimeout(() => el.remove(), 320);
-    }, 2500);
+    }, 2400);
   }
 
   /* ---------------- confetti ---------------- */
@@ -79,7 +79,7 @@
   const ctx2d = canvas.getContext('2d');
   let parts = [];
   let raf = null;
-  const palette = ['#B8EA38', '#D8FA7C', '#8FB3FF', '#0A1730', '#FFFFFF', '#6E9B00'];
+  const palette = ['#A3E635', '#FDE047', '#D9F99D', '#111827', '#FFFFFF', '#65A30D'];
 
   function fitCanvas() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -90,7 +90,7 @@
   fitCanvas();
   window.addEventListener('resize', fitCanvas);
 
-  function burst(x, y, count = 26, spread = 1) {
+  function burst(x, y, count = 24, spread = 1) {
     if (reduced) return;
     for (let i = 0; i < count; i++) {
       const a = (-Math.PI / 2) + (Math.random() - 0.5) * 2.2 * spread;
@@ -133,9 +133,9 @@
   function celebrate(el) {
     if (!el) return;
     const r = el.getBoundingClientRect();
-    burst(r.left + r.width / 2, r.top + r.height / 2, 32, 1.1);
-    setTimeout(() => burst(window.innerWidth * 0.22, window.innerHeight * 0.42, 24, 1), 120);
-    setTimeout(() => burst(window.innerWidth * 0.78, window.innerHeight * 0.38, 24, 1), 200);
+    burst(r.left + r.width / 2, r.top + r.height / 2, 30, 1.1);
+    setTimeout(() => burst(window.innerWidth * 0.24, window.innerHeight * 0.4, 20, 1), 120);
+    setTimeout(() => burst(window.innerWidth * 0.76, window.innerHeight * 0.36, 20, 1), 200);
   }
 
   /* ---------------- floor / elevator ---------------- */
@@ -147,7 +147,6 @@
   const nowName = $('#nowName');
   const nowTag = $('#nowTag');
   const liftFootNum = $('#liftFootNum');
-  const heroNote = $('#heroNote');
   const themeColor = $('#themeColor');
   const swBtns = $$('.fs-btn');
   const lbtns = $$('.lbtn');
@@ -161,7 +160,7 @@
 
   function paintTheme() {
     html.dataset.mode = state.mode;
-    if (themeColor) themeColor.setAttribute('content', state.mode === 'dream' ? '#0A1730' : '#0A1730');
+    if (themeColor) themeColor.setAttribute('content', state.mode === 'dream' ? '#FDE047' : '#0F172A');
   }
 
   function placeCar() {
@@ -186,18 +185,6 @@
     lbtns.forEach(b => b.classList.toggle('is-on', b.dataset.goto === String(f)));
     shaftFloors.forEach(s => s.classList.toggle('is-on', s.dataset.sf === String(f)));
     shaftFloors.forEach(s => s.classList.toggle('is-hi', s.dataset.sf === '9' || s.dataset.sf === '6'));
-
-    $$('.hero-copy').forEach(c => {
-      const on = c.dataset.copy === meta.mode;
-      c.hidden = !on;
-      if (on) { c.style.animation = 'none'; void c.offsetWidth; c.style.animation = 'copyIn .45s ease'; }
-    });
-
-    if (heroNote) {
-      heroNote.textContent = f === 6
-        ? '지금은 6층 공드림입니다. 조작반에서 9층 버튼을 누르면 문이 닫혔다 열리며 9층으로 바뀝니다.'
-        : '지금은 9층 목동키입니다. 6층 버튼을 누르면 다시 6층 공드림으로 내려갑니다.';
-    }
     placeCar();
   }
 
@@ -242,9 +229,7 @@
     sfx.press();
 
     if (floor === state.floor) {
-      setTimeout(() => {
-        toast(`이미 ${floor}층 ${FLOOR[floor].name}이에요`);
-      }, 160);
+      if (!opts.silent) setTimeout(() => toast(`이미 ${floor}층 ${FLOOR[floor].name}이에요`), 140);
       return;
     }
 
@@ -303,81 +288,15 @@
     }
   }
 
-  /* ---------------- tower cutaway ---------------- */
-  const tower = $('#tower');
-  const twCard = $('#twCard');
-  const TOWER = {
-    6: {
-      floor: '6F', name: '공드림', badge: '초등 / 예비중',
-      title: '평일 영어 수학, 토요일 없이',
-      desc: '목동키가 만든 라이트 버전. 초등 고학년과 예비중1의 영어, 수학을 평일에만 봅니다.',
-      list: ['예비초5, 6 / 예비중1', '월수금 또는 화목, 주 2회', '토요일 수업 없음'],
-      link: '#dream', linkText: '6층 이야기 보기'
-    },
-    9: {
-      floor: '9F', name: '목동키', badge: '중등 / 고등',
-      title: '중등 내신부터 고등 입시까지',
-      desc: '소수정예 수업과 1회 청강, 자습 계획까지 세우는 키플랜 자습으로 내신과 입시를 함께 봅니다.',
-      list: ['중등, 고등 / 영어, 수학, 국어', '소수정예와 1회 청강', '2018년 개원'],
-      link: '#key', linkText: '9층 이야기 보기'
-    }
-  };
-
-  function paintTower(floor, animate) {
-    if (!tower || !twCard) return;
-    const data = TOWER[floor];
-    $$('.tw-floor--brand', tower).forEach(el => {
-      const on = el.dataset.tw === String(floor);
-      el.classList.toggle('is-out', on);
-      el.classList.toggle('is-dim', !on);
-      el.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
-    twCard.dataset.floor = String(floor);
-    $('#twcFloor').textContent = data.floor;
-    $('#twcName').textContent = data.name;
-    $('#twcBadge').textContent = data.badge;
-    $('#twcTitle').textContent = data.title;
-    $('#twcDesc').textContent = data.desc;
-    const list = $('#twcList');
-    list.innerHTML = '';
-    data.list.forEach(t => {
-      const li = document.createElement('li');
-      li.textContent = t;
-      list.appendChild(li);
-    });
-    const link = $('#twcLink');
-    link.setAttribute('href', data.link);
-    link.innerHTML = data.linkText + ' <svg aria-hidden="true"><use href="#i-arrow"/></svg>';
-    if (animate) {
-      twCard.animate(
-        [{ opacity: .3, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }],
-        { duration: reduced ? 1 : 320, easing: 'cubic-bezier(.2,.8,.2,1)' }
-      );
-    }
-  }
-
-  $$('.tw-floor--brand').forEach(el => {
-    el.addEventListener('click', () => {
-      sfx.click();
-      paintTower(Number(el.dataset.tw), true);
-    });
-  });
-
-  /* ---------------- flip quotes ---------------- */
-  $$('[data-flip]').forEach(q => {
-    q.setAttribute('aria-pressed', 'false');
-    q.addEventListener('click', () => {
-      q.classList.toggle('is-flipped');
-      q.setAttribute('aria-pressed', q.classList.contains('is-flipped') ? 'true' : 'false');
-      sfx.pop();
-    });
-  });
-
   /* ---------------- keys ---------------- */
   const keyBtn = $('#keys');
   const keySpotPanel = $('#keySpotPanel');
   const keySpotFoot = $('#keySpotFoot');
   const TREASURE_KEY = 'mdk-keys';
+
+  function slotEl(id) {
+    return $(`.kSlot[data-slot="${id}"]`);
+  }
 
   function readKeys() {
     try {
@@ -396,6 +315,12 @@
       const k = $('#mazeKey');
       if (k) k.style.opacity = '1';
     }
+    const slot = slotEl(id);
+    if (slot) {
+      slot.classList.add('found');
+      const st = slot.querySelector('.ks-state');
+      if (st) st.textContent = '찾음';
+    }
     if (pop && keyBtn) {
       keyBtn.classList.remove('pop');
       void keyBtn.offsetWidth;
@@ -413,7 +338,7 @@
   }
   function collectKey(id) {
     if (state.keys.has(id)) {
-      if (id === 'foot') toast('이미 찾은 열쇠예요');
+      if (id === 'foot' || id === 'panel') toast('이미 찾은 열쇠예요');
       return;
     }
     state.keys.add(id);
@@ -529,7 +454,7 @@
   const gradeLabel = { s56: '예비초5, 6', p1: '예비중1', m: '중등', h: '고등' };
   const concernLabel = {
     careless: '아는 문제를 또 틀림',
-    reading: '단어는 아는데 해석이 막힘',
+    reading: '긴 문장에서 막힘',
     load: '학원 가는 것이 버거움',
     grade: '내신이 오르지 않음',
     admission: '입시가 막막함'
@@ -551,8 +476,8 @@
     if (dxBack) dxBack.hidden = dxStep === 1;
     const hints = [
       '항목을 누르면 다음 단계로 넘어갑니다',
-      '가장 가까운 고민 하나를 골라 주세요',
-      '마지막 단계입니다. 목표를 골라 주세요'
+      '가장 가까운 고민 하나만',
+      '마지막 단계입니다'
     ];
     if (dxHint) dxHint.textContent = hints[dxStep - 1];
     $$('.dx-opts button').forEach(b => {
@@ -567,9 +492,9 @@
       $$(`.dx-opts button[data-group="${g}"]`).forEach(b => b.classList.toggle('is-on', b === btn));
       sfx.click();
       if (dxStep < 3) {
-        setTimeout(() => { dxStep++; renderStep(); }, 210);
+        setTimeout(() => { dxStep++; renderStep(); }, 200);
       } else {
-        setTimeout(showResult, 260);
+        setTimeout(showResult, 240);
       }
     });
   });
@@ -585,38 +510,36 @@
     const floor = isDream ? 6 : 9;
 
     let reason = '';
-    if (grade === 's56') reason = '예비초5, 6은 6층 공드림의 평일반 대상입니다. 토요일 수업 없이 월수금 또는 화목으로 시작할 수 있어요.';
-    else if (grade === 'p1') reason = '예비중1은 6층 공드림의 평일반 대상입니다. 중등 첫 시험 전에 풀이 과정과 끊어 읽기를 잡고, 필요하면 9층 목동키로 이어 갈 수 있어요.';
-    else if (grade === 'm') reason = '중등 내신은 9층 목동키에서 봅니다. 소수정예 수업과 1회 청강으로 아이에게 맞는 반인지 먼저 확인할 수 있어요.';
-    else reason = '고등은 내신과 입시를 함께 봅니다. 9층 상담에서 지금 성적과 목표를 기준으로 방향을 정리해 드립니다.';
+    if (grade === 's56') reason = '예비초5, 6은 6층 평일반 대상입니다.';
+    else if (grade === 'p1') reason = '예비중1은 6층 평일반에서 시작합니다.';
+    else if (grade === 'm') reason = '중등 내신은 9층에서 봅니다.';
+    else reason = '고등은 9층에서 입시까지 함께 봅니다.';
 
     const dreamBullets = {
-      careless: '수학은 정답보다 풀이 과정을 먼저 봅니다. 조건을 놓쳤는지, 계산에서 실수했는지 한 줄씩 확인합니다.',
-      reading: '영어는 문장을 끊어 읽으며 해석이 막히는 지점부터 찾습니다.',
-      load: '토요일 수업 없이 주 2회 평일반으로 시작합니다.',
-      grade: '중등 첫 시험 범위에 맞춰 서술형과 풀이 과정을 미리 연습합니다.',
-      admission: '6층에서 기초를 잡고 9층 목동키의 내신, 입시 흐름으로 이어 갑니다.'
+      careless: '수학은 정답보다 풀이 과정을 먼저 봅니다.',
+      reading: '영어는 끊어 읽기부터 시작합니다.',
+      load: '토요일 없이 주 2회 평일반으로 시작합니다.',
+      grade: '중등 첫 시험 범위에 맞춰 미리 연습합니다.',
+      admission: '6층에서 기초를 잡고 9층으로 이어 갑니다.'
     };
     const keyBullets = {
-      careless: '내신 범위에서 반복해서 틀리는 유형을 먼저 분류하고 풀이 과정을 봅니다.',
-      reading: '긴 지문 독해와 어휘를 내신 범위에 맞춰 훈련합니다.',
-      load: '학원에 오는 시간에 자습 계획을 함께 세워, 쓸 수 있는 시간을 효율적으로 만듭니다.',
-      grade: '학교별 시험 범위에 맞춘 소수정예 수업과 1회 청강을 안내합니다.',
-      admission: '내신과 모의고사 흐름을 함께 보며 고등 3년을 설계합니다.'
+      careless: '내신 범위에서 반복해서 틀리는 유형부터 봅니다.',
+      reading: '긴 지문 독해를 내신 범위에 맞춰 훈련합니다.',
+      load: '자습 계획을 함께 세워 시간을 효율적으로 씁니다.',
+      grade: '학교별 시험 범위에 맞춘 소수정예 수업입니다.',
+      admission: '내신과 모의고사 흐름을 함께 봅니다.'
     };
     const goalBullets = {
-      base: '기초가 비어 있는 단원부터 확인하고, 아이에게 맞는 교재와 문제를 정합니다.',
-      inner: '내신 범위를 기준으로 반별 시간표와 수강료를 안내받으세요.',
-      exam: '장기 흐름은 9층 상담에서 지금 성적과 목표를 기준으로 설계합니다.',
-      habit: '아이가 지치지 않는 시간표로 오래 다니는 것을 먼저 봅니다.'
+      base: '기초가 빈 단원부터 확인합니다.',
+      inner: '내신 범위 기준으로 반과 수강료를 안내합니다.',
+      exam: '9층 상담에서 지금 성적과 목표로 방향을 잡습니다.',
+      habit: '아이가 지치지 않는 시간표를 먼저 봅니다.'
     };
 
     const bullets = [
       (isDream ? dreamBullets : keyBullets)[concern] || '',
       goalBullets[goal] || '',
-      isDream
-        ? '같은 건물 9층에 목동키가 있어, 중등으로 올라가도 학습 이력을 이어 갑니다.'
-        : '6층 공드림에서 시작한 아이도 같은 기준으로 9층에 올라올 수 있습니다.'
+      isDream ? '9층으로 올라가도 같은 기준입니다.' : '6층에서 올라온 아이도 그대로 이어집니다.'
     ].filter(Boolean);
 
     return {
@@ -653,7 +576,6 @@
     dxResult.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
     sfx.win();
     celebrate(dxResult);
-    toast(plan.floor === 6 ? '6층 공드림이 잘 맞아 보여요' : '9층 목동키가 잘 맞아 보여요');
   }
 
   $('#drReset')?.addEventListener('click', () => {
@@ -676,10 +598,8 @@
       `목표: ${goalLabel[answers.goal] || ''}`,
       `추천: ${plan.floor === 6 ? '6층 공드림' : '9층 목동키'}`,
       `이유: ${plan.reason}`,
-      '계획:',
       ...plan.bullets.map(b => `- ${b}`),
-      '문의: 카카오톡 채널 https://pf.kakao.com/_yHlpxb',
-      '경기 김포시 김포한강9로 73 김포센트럴프라자 6층 606호(공드림) / 9층 904호, 905호(목동키)'
+      '문의: 카카오톡 채널 https://pf.kakao.com/_yHlpxb'
     ].join('\n');
     try {
       await navigator.clipboard.writeText(text);
@@ -695,19 +615,7 @@
     }
   });
 
-  /* ---------------- bridge ---------------- */
-  $$('.bp').forEach(b => {
-    b.addEventListener('click', () => {
-      const i = b.dataset.stage;
-      $$('.bp').forEach(x => x.classList.toggle('is-on', x === b));
-      $$('.bd-panel').forEach(p => { p.hidden = p.dataset.stagePanel !== i; });
-      const line = $('.bridge-line i');
-      if (line) line.style.width = (Number(i) / 3) * 100 + '%';
-      sfx.click();
-    });
-  });
-
-  /* ---------------- reveal / count / bars ---------------- */
+  /* ---------------- reveal ---------------- */
   const io = new IntersectionObserver(entries => {
     entries.forEach(en => {
       if (en.isIntersecting) {
@@ -717,37 +625,6 @@
     });
   }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
   $$('.reveal').forEach(el => io.observe(el));
-
-  const barIO = new IntersectionObserver(entries => {
-    entries.forEach(en => {
-      if (en.isIntersecting) { en.target.classList.add('in'); barIO.unobserve(en.target); }
-    });
-  }, { threshold: 0.35 });
-  $$('.tt-row').forEach(el => barIO.observe(el));
-
-  function countUp(el) {
-    const target = Number(el.dataset.count);
-    if (!Number.isFinite(target)) return;
-    if (reduced) { el.textContent = String(target); return; }
-    const big = target > 1000;
-    const from = big ? target - 120 : 0;
-    const t0 = performance.now();
-    const dur = 1100;
-    const step = now => {
-      const t = Math.min(1, (now - t0) / dur);
-      const e = 1 - Math.pow(1 - t, 3);
-      el.textContent = String(Math.round(from + (target - from) * e));
-      if (t < 1) requestAnimationFrame(step);
-      else el.textContent = String(target);
-    };
-    requestAnimationFrame(step);
-  }
-  const countIO = new IntersectionObserver(entries => {
-    entries.forEach(en => {
-      if (en.isIntersecting) { countUp(en.target); countIO.unobserve(en.target); }
-    });
-  }, { threshold: 0.5 });
-  $$('[data-count]').forEach(el => countIO.observe(el));
 
   /* ---------------- ripple ---------------- */
   document.addEventListener('pointerdown', e => {
@@ -780,7 +657,6 @@
   /* ---------------- init ---------------- */
   paintTheme();
   paintFloorUI();
-  paintTower(6, false);
   readKeys();
   renderStep();
   window.addEventListener('resize', placeCar);
