@@ -687,9 +687,9 @@
       const heroLiftEl = $('#lift');
       if (heroLiftEl) {
         new IntersectionObserver(es => {
-          heroOut = !es[0].isIntersecting;
+          heroOut = !es[0].isIntersecting || es[0].intersectionRatio < 0.5;
           syncMini();
-        }, { threshold: 0.01 }).observe(heroLiftEl);
+        }, { threshold: [0, 0.25, 0.5, 0.8] }).observe(heroLiftEl);
       }
       const mapEl = $('#map3d');
       if (mapEl) {
