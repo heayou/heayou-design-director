@@ -106,10 +106,11 @@ body{padding-bottom:132px}
 
 <!-- 1. 첫 화면: 고퀄리티 미니어처 섬 (낮/밤 전환 + 입체 틸트 + 건물 클릭) -->
 <style>
-.hero{padding:104px 0 34px;min-height:100svh;display:flex;flex-direction:column}
-.plate{font-size:11px;color:var(--ink3);display:flex;justify-content:space-between;padding:0 22px;max-width:560px;margin:0 auto;width:100%}
-.stage{position:relative;width:100%;max-width:640px;margin:8px auto 0;padding:0 14px;user-select:none;-webkit-user-select:none}
-.isle-card{position:relative;width:100%;aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:#f7f4ec;box-shadow:0 14px 36px rgba(45,38,26,.09);transition:transform .22s ease-out,background .6s ease,box-shadow .6s ease;transform-style:preserve-3d;will-change:transform}
+.hero{padding:86px 0 30px;min-height:100svh;display:flex;flex-direction:column}
+.plate{font-size:11px;color:var(--ink3);display:flex;justify-content:space-between;padding:0 18px;max-width:780px;margin:0 auto;width:100%}
+.stage{position:relative;width:100%;max-width:780px;margin:8px auto 0;padding:0;user-select:none;-webkit-user-select:none}
+.isle-card{position:relative;width:100%;aspect-ratio:1120/666;border-radius:0;overflow:hidden;background:#f7f4ec;box-shadow:0 14px 36px rgba(45,38,26,.09);transition:transform .22s ease-out,background .6s ease,box-shadow .6s ease;transform-style:preserve-3d;will-change:transform}
+@media(min-width:780px){.isle-card{border-radius:24px}}
 .isle-card.night{background:#1e1c1a;box-shadow:0 18px 44px rgba(15,13,10,.32)}
 .isle-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;transition:opacity .7s ease}
 .isle-img.night{opacity:0}
@@ -143,14 +144,14 @@ body{padding-bottom:132px}
       <img class="isle-img day" src="photos/island-day.jpg" alt="해유스튜디오 미니어처 섬 낮 풍경">
       <img class="isle-img night" src="photos/island-night.jpg" alt="해유스튜디오 미니어처 섬 밤 풍경">
       <button class="isle-mode" id="modeBtn" type="button" aria-pressed="false">🌙 밤 불켜기</button>
-      <button class="spot" data-spot="cafe" style="left:22.5%;top:54%" aria-label="카페 보기"><span class="dot"></span><b>카페</b></button>
-      <button class="spot" data-spot="acad" style="left:33%;top:35%" aria-label="목동키 학원 보기"><span class="dot"></span><b>목동키</b></button>
-      <button class="spot" data-spot="nail" style="left:36.5%;top:59%" aria-label="구름네일래쉬 보기"><span class="dot"></span><b>네일</b></button>
-      <button class="spot" data-spot="pharm" style="left:45%;top:39%" aria-label="금촌약국 보기"><span class="dot"></span><b>약국</b></button>
-      <button class="spot" data-spot="clinic" style="left:53.5%;top:35%" aria-label="병원 시안 보기"><span class="dot"></span><b>병원</b></button>
-      <button class="spot" data-spot="wed" style="left:65.5%;top:31%" aria-label="영원한스튜디오 보기"><span class="dot"></span><b>웨딩</b></button>
-      <button class="spot dim" data-spot="dent" style="left:79.5%;top:47%" aria-label="치과 입주 예정 보기"><span class="dot"></span><b>치과 예정</b></button>
-      <button class="spot" data-spot="kbo" style="left:60%;top:61%" aria-label="크보쌍둥이 보기"><span class="dot"></span><b>크보쌍둥이</b></button>
+      <button class="spot" data-spot="cafe" style="left:16.2%;top:47.7%" aria-label="카페 보기"><span class="dot"></span><b>카페</b></button>
+      <button class="spot" data-spot="acad" style="left:28.9%;top:26.3%" aria-label="목동키 학원 보기"><span class="dot"></span><b>목동키</b></button>
+      <button class="spot" data-spot="nail" style="left:33.1%;top:53.5%" aria-label="구름네일래쉬 보기"><span class="dot"></span><b>네일</b></button>
+      <button class="spot" data-spot="pharm" style="left:43.3%;top:30.8%" aria-label="금촌약국 보기"><span class="dot"></span><b>약국</b></button>
+      <button class="spot" data-spot="clinic" style="left:53.5%;top:26.3%" aria-label="병원 시안 보기"><span class="dot"></span><b>병원</b></button>
+      <button class="spot" data-spot="wed" style="left:67.9%;top:21.6%" aria-label="영원한스튜디오 보기"><span class="dot"></span><b>웨딩</b></button>
+      <button class="spot dim" data-spot="dent" style="left:84.6%;top:39.8%" aria-label="치과 입주 예정 보기"><span class="dot"></span><b>치과 예정</b></button>
+      <button class="spot" data-spot="kbo" style="left:61.3%;top:55.7%" aria-label="크보쌍둥이 보기"><span class="dot"></span><b>크보쌍둥이</b></button>
       <div class="isle-hint" id="spin">건물을 누르면 화면이 열려요</div>
     </div>
   </div>
