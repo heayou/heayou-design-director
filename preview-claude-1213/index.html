@@ -128,11 +128,11 @@ body{padding-bottom:132px}
 </style>
 <section class="hero" id="hero">
   <div class="plate"><span>MODEL 1:200 / 우리 동네 가게들</span><span>HEAYOU</span></div>
-  <div class="stage imst" id="stage"><div class="isw" id="isw"><img class="dy" src="photos/island-day.webp" alt="해유 마을 건축 모형. 학원, 야구장, 약국, 치과 입점 예정, 네일샵, 웨딩스튜디오가 있는 섬" width="1080" height="1080"><img class="nt" src="photos/island-night.webp" alt="" width="1080" height="1080"><i class="shim"></i><button class="itag" data-k="acad" style="left:27%;top:11%"><i>+</i><b>학원</b><em>(입점)</em></button><button class="itag" data-k="kbo" style="left:72%;top:10%"><i>+</i><b>야구장</b><em>(유튜브 입점)</em></button><button class="itag" data-k="pharm" style="left:23%;top:32%"><i>+</i><b>약국</b><em>(입점)</em></button><button class="itag" data-k="dent" style="left:74%;top:29%"><i>+</i><b>치과</b><em>(입점 예정)</em></button><button class="itag" data-k="nail" style="left:27%;top:52%"><i>+</i><b>네일샵</b><em>(입점)</em></button><button class="itag" data-k="wed" style="left:69%;top:46%"><i>+</i><b>웨딩스튜디오</b><em>(입점)</em></button></div><button class="dn" id="dn" type="button">밤 불켜기</button><div class="zm2"><button type="button" id="zin" aria-label="확대">+</button><button type="button" id="zout" aria-label="축소" disabled>−</button></div></div>
+  <div class="stage imst" id="stage"><div class="isw" id="isw"><img class="dy" src="photos/island-day.webp" alt="해유 마을 건축 모형. 학원, 야구장, 약국, 치과 입점 예정, 네일샵, 웨딩스튜디오가 있는 섬" width="1080" height="1080"><img class="nt" src="photos/island-night.webp" alt="" width="1080" height="1080"><i class="shim"></i><button class="itag" data-k="acad" style="left:26%;top:16%" aria-label="학원 (입점)"><i>1</i></button><button class="itag" data-k="kbo" style="left:71%;top:15%" aria-label="야구장 (유튜브 입점)"><i>2</i></button><button class="itag" data-k="pharm" style="left:26%;top:39%" aria-label="약국 (입점)"><i>3</i></button><button class="itag" data-k="dent" style="left:74%;top:36%" aria-label="치과 (입점 예정)"><i>4</i></button><button class="itag" data-k="nail" style="left:27%;top:63%" aria-label="네일샵 (입점)"><i>5</i></button><button class="itag" data-k="wed" style="left:69%;top:62%" aria-label="웨딩스튜디오 (입점)"><i>6</i></button></div><button class="dn" id="dn" type="button">밤 불켜기</button><div class="zm2"><button type="button" id="zin" aria-label="확대">+</button><button type="button" id="zout" aria-label="축소" disabled>−</button></div></div><div class="ilg"><button type="button" data-k="acad"><i>1</i><b>학원</b><em>(입점)</em></button><button type="button" data-k="kbo"><i>2</i><b>야구장</b><em>(유튜브 입점)</em></button><button type="button" data-k="pharm"><i>3</i><b>약국</b><em>(입점)</em></button><button type="button" data-k="dent"><i>4</i><b>치과</b><em>(입점 예정)</em></button><button type="button" data-k="nail"><i>5</i><b>네일샵</b><em>(입점)</em></button><button type="button" data-k="wed"><i>6</i><b>웨딩스튜디오</b><em>(입점)</em></button></div>
   <div class="hcopy">
     <h1><span>다</span> <span style="animation-delay:.12s"><b class="hy">해</b>볼게<b class="hy">유</b></span></h1>
     <p>이탈하지 않고<br><span class="ac">끝까지</span> 보게 만듭니다</p>
-    <div class="tap">업종 이름표를 누르면 업체 화면이 열려요. 밤 불켜기도 눌러보세요</div>
+    <div class="tap">번호나 아래 업종을 누르면 업체 화면이 열려요. 밤 불켜기도 눌러보세요</div>
     <a class="go" href="#diag"><b></b>30초 진단하기</a>
   </div>
 </section>
@@ -1179,20 +1179,25 @@ body{padding-bottom:84px}
 .imst.night .isw .nt{opacity:1}
 .isw .shim{position:absolute;inset:0;border-radius:18px;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.22) 45%,transparent 55%);background-size:300% 100%;mix-blend-mode:soft-light;animation:shm 6s linear infinite}
 @keyframes shm{from{background-position:120% 0}to{background-position:-120% 0}}
-.itag{position:absolute;transform:translate(-50%,-100%) scale(var(--iz,1));transform-origin:50% 100%;display:flex;align-items:center;gap:4px;background:rgba(251,249,244,.94);border:1px solid var(--ln);border-radius:99px;padding:4px 9px 4px 4px;font-size:12px;white-space:nowrap;box-shadow:0 6px 16px rgba(60,50,30,.16);transition:opacity .3s,transform .35s}
-.itag i{width:16px;height:16px;border-radius:50%;background:var(--ink);color:var(--pa);font-style:normal;font-size:9px;display:flex;align-items:center;justify-content:center}
-.itag b{font-weight:800}.itag em{font-style:normal;font-size:9.5px;color:var(--ink3)}
-.itag::after{content:"";position:absolute;left:50%;bottom:-5px;width:8px;height:8px;background:inherit;border-right:1px solid var(--ln);border-bottom:1px solid var(--ln);transform:translateX(-50%) rotate(45deg)}
+.itag{position:absolute;transform:translate(-50%,-50%) scale(var(--iz,1));width:24px;height:24px;padding:0;border:2px solid #fff;border-radius:50%;background:var(--ink);box-shadow:0 3px 10px rgba(40,30,20,.35);transition:opacity .3s,transform .35s}
+.itag i{font-style:normal;font-size:11px;font-weight:800;color:#fff;display:flex;align-items:center;justify-content:center;width:100%;height:100%}
+.itag::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(255,255,255,.85);animation:ipul 2.2s ease-out infinite}
+.itag.on{background:#e0457b}
+@keyframes ipul{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.5);opacity:0}}
+.ilg{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:10px 0 2px}
+.ilg button{display:flex;align-items:center;gap:6px;min-width:0;background:rgba(251,249,244,.96);border:1px solid var(--ln);border-radius:12px;padding:7px 8px;font-size:12.5px;text-align:left;color:var(--ink)}
+.ilg i{flex:none;width:20px;height:20px;border-radius:50%;background:var(--ink);color:#fff;font-style:normal;font-size:10.5px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.ilg b{font-weight:800;white-space:nowrap}.ilg em{font-style:normal;font-size:10.5px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dn{position:absolute;left:18px;bottom:12px;z-index:3;background:rgba(251,249,244,.94);border:1px solid var(--ln);border-radius:99px;padding:6px 12px;font-size:12px;font-weight:800;box-shadow:0 4px 12px rgba(60,50,30,.12)}
 .zm2{position:absolute;right:18px;top:12px;z-index:3;display:flex;flex-direction:column;gap:6px}
 .zm2 button{width:34px;height:34px;border-radius:50%;background:rgba(251,249,244,.94);border:1px solid var(--ln);font-size:18px;font-weight:800}
 .zm2 button:disabled{opacity:.35}
 </style>
 <script>(function(){const st=document.getElementById('stage'),w=document.getElementById('isw');if(!st||!w)return;let z=1,px=0,py=0,dr=null;
-const ap=()=>{const m=(z-1)*50/z;px=Math.max(-m,Math.min(m,px));py=Math.max(-m,Math.min(m,py));w.style.transform=z>1?`scale(${z}) translate(${px}%,${py}%)`:'';st.classList.toggle('zoomed',z>1);document.getElementById('zout').disabled=z<=1;document.getElementById('zin').disabled=z>=2.4;w.style.setProperty('--iz',1/z);w.querySelectorAll('.itag').forEach(t=>t.style.opacity=z>2?0:1)};
+const ap=()=>{const m=(z-1)*50/z;px=Math.max(-m,Math.min(m,px));py=Math.max(-m,Math.min(m,py));w.style.transform=z>1?`scale(${z}) translate(${px}%,${py}%)`:'';st.classList.toggle('zoomed',z>1);document.getElementById('zout').disabled=z<=1;document.getElementById('zin').disabled=z>=2.4;w.style.setProperty('--iz',1/z);w.querySelectorAll('.itag').forEach(t=>t.style.opacity=1)};
 document.getElementById('zin').onclick=()=>{z=Math.min(2.4,z*1.5);ap()};document.getElementById('zout').onclick=()=>{z=Math.max(1,z/1.5);if(z<1.05){z=1;px=py=0}ap()};
 document.getElementById('dn').onclick=e=>{const n=st.classList.toggle('night');e.currentTarget.textContent=n?'낮 보기':'밤 불켜기'};
-w.querySelectorAll('.itag').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();if(window.openSheet)openSheet(b.dataset.k)}));
+w.querySelectorAll('.itag').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();if(window.openSheet)openSheet(b.dataset.k)}));document.querySelectorAll('.ilg button').forEach(b=>{const pin=w.querySelector('.itag[data-k="'+b.dataset.k+'"]');const on=v=>pin&&pin.classList.toggle('on',v);b.addEventListener('pointerenter',()=>on(1));b.addEventListener('pointerleave',()=>on(0));b.addEventListener('click',()=>{if(window.openSheet)openSheet(b.dataset.k)})});
 st.addEventListener('pointerdown',e=>{if(z<=1||e.target.closest('button'))return;dr={x:e.clientX,y:e.clientY,px,py};st.setPointerCapture(e.pointerId)});
 st.addEventListener('pointermove',e=>{if(!dr)return;const r=w.getBoundingClientRect();px=dr.px+(e.clientX-dr.x)/r.width*100;py=dr.py+(e.clientY-dr.y)/r.height*100;w.style.transition='none';ap()});
 ['pointerup','pointercancel'].forEach(v=>st.addEventListener(v,()=>{dr=null;w.style.transition=''}));})();</script>
